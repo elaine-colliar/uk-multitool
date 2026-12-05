@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HMRC &amp; Scottish Take-Home Pay Calculator (2026/27) — mymultitool.co.uk</title>
+  <meta name="description" content="Free 2026/27 UK &amp; Scottish take-home pay calculator. Calculate net salary after HMRC Income Tax, Scottish tax bands, National Insurance, pension, and student loans.">
+  <style>
+    :root { --primary: #0f172a; --accent: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #334155; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--primary); color: #fff; padding: 2rem 1.5rem; text-align: center; }
+    .back-link { display: inline-block; color: #93c5fd; text-decoration: none; font-size: 0.9rem; margin-bottom: 0.8rem; }
+    .back-link:hover { text-decoration: underline; }
+    header h1 { font-size: 1.9rem; margin-bottom: 0.4rem; }
+    header p { color: #cbd5e1; font-size: 0.98rem; max-width: 620px; margin: 0 auto; }
+    main { max-width: 960px; margin: 2rem auto; padding: 0 1.2rem; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.5rem; align-items: start; }
+    @media (max-width: 768px) { .calc-grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    .form-group { margin-bottom: 1.1rem; }
+    label { display: block; font-weight: 600; font-size: 0.9rem; color: var(--primary); margin-bottom: 0.35rem; }
+    input[type="number"], select { width: 100%; padding: 0.65rem 0.8rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; color: var(--primary); background: #fff; }
+    input[type="number"]:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+    .toggle-group { display: flex; gap: 0.5rem; }
+    .toggle-btn { flex: 1; padding: 0.65rem; border: 1px solid #cbd5e1; background: #f1f5f9; border-radius: 6px; font-weight: 600; cursor: pointer; color: var(--text); transition: all 0.15s; }
+    .toggle-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .checkbox-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.6rem; font-size: 0.9rem; }
+    .highlight-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 1.2rem; text-align: center; margin-bottom: 1.2rem; }
+    .highlight-box span { display: block; font-size: 0.85rem; color: #1e40af; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .highlight-box strong { display: block; font-size: 2.1rem; color: var(--primary); margin-top: 0.2rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 0.65rem 0.5rem; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: #64748b; font-weight: 600; font-size: 0.82rem; text-transform: uppercase; }
+    tr.total-row td { font-weight: 700; color: var(--primary); border-top: 2px solid #cbd5e1; border-bottom: none; background: #f8fafc; }
+    .deduction { color: #dc2626; }
+    .seo-guide { margin-top: 2.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.8rem; }
+    .seo-guide h2 { color: var(--primary); font-size: 1.3rem; margin-bottom: 0.8rem; }
+    .seo-guide h3 { color: var(--primary); font-size: 1.05rem; margin: 1.2rem 0 0.4rem; }
+    .seo-guide p { margin-bottom: 0.8rem; font-size: 0.95rem; }
+    footer { text-align: center; padding: 2rem; font-size: 0.85rem; color: #64748b; border-top: 1px solid var(--border); margin-top: 3rem; }
+  </style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="back-link">← Back to mymultitool.co.uk</a>
+  <h1>HMRC &amp; Scottish Take-Home Pay Calculator</h1>
+  <p>Calculate your 2026/27 net salary across Scotland, England, Wales &amp; Northern Ireland.</p>
+</header>
+<main>
+  <div class="calc-grid">
+    <div class="panel">
+      <div class="form-group">
+        <label>Where do you pay Income Tax?</label>
+        <div class="toggle-group">
+          <button type="button" id="btn-scotland" class="toggle-btn active" onclick="setRegion('scotland')">Scotland</button>
+          <button type="button" id="btn-ruk" class="toggle-btn" onclick="setRegion('ruk')">England, Wales &amp; NI</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="salary">Annual Gross Salary (£)</label>
+        <input type="number" id="salary" value="35000" min="0" step="100" oninput="calculateTax()">
+      </div>
+      <div class="form-group">
+        <label for="pension">Workplace Pension Contribution (%)</label>
+        <input type="number" id="pension" value="5" min="0" max="100" step="0.5" oninput="calculateTax()">
+      </div>
+      <div class="form-group">
+        <label for="studentLoan">Undergraduate Student Loan Plan</label>
+        <select id="studentLoan" onchange="calculateTax()">
+          <option value="none">No Student Loan</option>
+          <option value="plan4">Plan 4 (Scotland)</option>
+          <option value="plan2">Plan 2 (England &amp; Wales 2012–2023)</option>
+          <option value="plan5">Plan 5 (England from Aug 2023)</option>
+          <option value="plan1">Plan 1 (Pre-2012 / Northern Ireland)</option>
+        </select>
+        <label class="checkbox-row">
+          <input type="checkbox" id="postgradLoan" onchange="calculateTax()">
+          Include Postgraduate Loan (6% over £21,000)
+        </label>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="highlight-box">
+        <span>Estimated Monthly Take-Home Pay</span>
+        <strong id="monthly-net">£2,248.35</strong>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Breakdown (2026/27)</th>
+            <th>Yearly</th>
+            <th>Monthly</th>
+            <th>Weekly</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Gross Pay</td><td id="y-gross">£0</td><td id="m-gross">£0</td><td id="w-gross">£0</td></tr>
+          <tr><td>Pension</td><td id="y-pension" class="deduction">-£0</td><td id="m-pension" class="deduction">-£0</td><td id="w-pension" class="deduction">-£0</td></tr>
+          <tr><td>Income Tax</td><td id="y-tax" class="deduction">-£0</td><td id="m-tax" class="deduction">-£0</td><td id="w-tax" class="deduction">-£0</td></tr>
+          <tr><td>National Insurance</td><td id="y-ni" class="deduction">-£0</td><td id="m-ni" class="deduction">-£0</td><td id="w-ni" class="deduction">-£0</td></tr>
+          <tr><td>Student Loan</td><td id="y-sl" class="deduction">-£0</td><td id="m-sl" class="deduction">-£0</td><td id="w-sl" class="deduction">-£0</td></tr>
+          <tr class="total-row"><td>Take-Home Pay</td><td id="y-net">£0</td><td id="m-net">£0</td><td id="w-net">£0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <section class="seo-guide">
+    <h2>How UK &amp; Scottish Income Tax Works in 2026/27</h2>
+    <p>Your take-home pay depends on where you live in the UK. While HMRC sets the tax-free <strong>Personal Allowance (£12,570)</strong> and National Insurance rates across the entire United Kingdom, the Scottish Parliament sets distinct Income Tax bands for Scottish residents.</p>
+    <h3>Scottish Income Tax Bands (2026/27)</h3>
+    <p>In Scotland, earnings above the £12,570 Personal Allowance are taxed across six bands: <strong>19% Starter rate</strong> (£12,571–£16,537), <strong>20% Basic rate</strong> (£16,538–£29,526), <strong>21% Intermediate rate</strong> (£29,527–£43,662), <strong>42% Higher rate</strong> (£43,663–£75,000), <strong>45% Advanced rate</strong> (£75,001–£125,140), and <strong>48% Top rate</strong> (over £125,140).</p>
+    <h3>England, Wales &amp; Northern Ireland Tax Bands (2026/27)</h3>
+    <p>Outside Scotland, taxpayers pay <strong>20% Basic rate</strong> on income from £12,571 to £50,270, <strong>40% Higher rate</strong> from £50,271 to £125,140, and <strong>45% Additional rate</strong> above £125,140. Personal Allowance reduces by £1 for every £2 earned above £100,000.</p>
+    <h3>National Insurance &amp; Student Loans</h3>
+    <p>Employees pay <strong>8% Class 1 National Insurance</strong> on earnings between £12,570 and £50,270, and <strong>2%</strong> above £50,270. Scottish borrowers on <strong>Plan 4</strong> repay 9% on income above £33,795 per year.</p>
+  </section>
+</main>
+<footer>
+  <p>mymultitool.co.uk — Estimates for the 2026/27 tax year based on standard 1257L tax code. Always confirm official deductions with HMRC or Revenue Scotland.</p>
+</footer>
+<script>
+  let currentRegion = 'scotland';
+  function setRegion(region) {
+    currentRegion = region;
+    document.getElementById('btn-scotland').classList.toggle('active', region === 'scotland');
+    document.getElementById('btn-ruk').classList.toggle('active', region === 'ruk');
+    calculateTax();
+  }
+  function formatGBP(val) {
+    return '£' + val.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function calculateTax() {
+    const gross = Math.max(0, parseFloat(document.getElementById('salary').value) || 0);
+    const pensionPct = Math.max(0, Math.min(100, parseFloat(document.getElementById('pension').value) || 0));
+    const slPlan = document.getElementById('studentLoan').value;
+    const hasPostgrad = document.getElementById('postgradLoan').checked;
+    const pensionAmt = gross * (pensionPct / 100);
+    const adjustedIncome = Math.max(0, gross - pensionAmt);
+    let personalAllowance = 12570;
+    if (adjustedIncome > 100000) { personalAllowance = Math.max(0, 12570 - Math.floor((adjustedIncome - 100000) / 2)); }
+    const taxableIncome = Math.max(0, adjustedIncome - personalAllowance);
+    let tax = 0;
+    if (currentRegion === 'scotland') {
+      const bands = [{ limit: 3967, rate: 0.19 }, { limit: 16956, rate: 0.20 }, { limit: 31092, rate: 0.21 }, { limit: 62430, rate: 0.42 }, { limit: 112570, rate: 0.45 }, { limit: Infinity, rate: 0.48 }];
+      let prev = 0;
+      for (const b of bands) { if (taxableIncome > prev) { const slice = Math.min(taxableIncome, b.limit) - prev; tax += slice * b.rate; prev = b.limit; } }
+    } else {
+      const bands = [{ limit: 37700, rate: 0.20 }, { limit: 112570, rate: 0.40 }, { limit: Infinity, rate: 0.45 }];
+      let prev = 0;
+      for (const b of bands) { if (taxableIncome > prev) { const slice = Math.min(taxableIncome, b.limit) - prev; tax += slice * b.rate; prev = b.limit; } }
+    }
+    let ni = 0;
+    if (gross > 12570) { ni += (Math.min(gross, 50270) - 12570) * 0.08; }
+    if (gross > 50270) { ni += (gross - 50270) * 0.02; }
+    const thresholds = { plan1: 26900, plan2: 29385, plan4: 33795, plan5: 25000 };
+    let sl = 0;
+    if (slPlan !== 'none' && gross > thresholds[slPlan]) { sl += (gross - thresholds[slPlan]) * 0.09; }
+    if (hasPostgrad && gross > 21000) { sl += (gross - 21000) * 0.06; }
+    const net = Math.max(0, gross - pensionAmt - tax - ni - sl);
+    document.getElementById('monthly-net').textContent = formatGBP(net / 12);
+    document.getElementById('y-gross').textContent = formatGBP(gross);
+    document.getElementById('m-gross').textContent = formatGBP(gross / 12);
+    document.getElementById('w-gross').textContent = formatGBP(gross / 52);
+    document.getElementById('y-pension').textContent = '-' + formatGBP(pensionAmt);
+    document.getElementById('m-pension').textContent = '-' + formatGBP(pensionAmt / 12);
+    document.getElementById('w-pension').textContent = '-' + formatGBP(pensionAmt / 52);
+    document.getElementById('y-tax').textContent = '-' + formatGBP(tax);
+    document.getElementById('m-tax').textContent = '-' + formatGBP(tax / 12);
+    document.getElementById('w-tax').textContent = '-' + formatGBP(tax / 52);
+    document.getElementById('y-ni').textContent = '-' + formatGBP(ni);
+    document.getElementById('m-ni').textContent = '-' + formatGBP(ni / 12);
+    document.getElementById('w-ni').textContent = '-' + formatGBP(ni / 52);
+    document.getElementById('y-sl').textContent = '-' + formatGBP(sl);
+    document.getElementById('m-sl').textContent = '-' + formatGBP(sl / 12);
+    document.getElementById('w-sl').textContent = '-' + formatGBP(sl / 52);
+    document.getElementById('y-net').textContent = formatGBP(net);
+    document.getElementById('m-net').textContent = formatGBP(net / 12);
+    document.getElementById('w-net').textContent = formatGBP(net / 52);
+  }
+  calculateTax();
+</script>
+</body>
+</html>
