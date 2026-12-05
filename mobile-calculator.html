@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UK Mobile Phone Contract vs SIM-Only Calculator — mymultitool.co.uk</title>
+  <meta name="description" content="Compare the true 24 or 36-month cost of a UK pay-monthly phone contract versus buying a handset SIM-free with a cheap SIM-only deal.">
+  <style>
+    :root { --primary: #0f172a; --accent: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #334155; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--primary); color: #fff; padding: 2rem 1.5rem; text-align: center; }
+    .back-link { display: inline-block; color: #93c5fd; text-decoration: none; font-size: 0.9rem; margin-bottom: 0.8rem; }
+    .back-link:hover { text-decoration: underline; }
+    header h1 { font-size: 1.9rem; margin-bottom: 0.4rem; }
+    header p { color: #cbd5e1; font-size: 0.98rem; max-width: 620px; margin: 0 auto; }
+    main { max-width: 960px; margin: 2rem auto; padding: 0 1.2rem; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+    @media (max-width: 768px) { .calc-grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    .panel h2 { font-size: 1.15rem; color: var(--primary); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; font-size: 0.88rem; color: var(--primary); margin-bottom: 0.3rem; }
+    input[type="number"], select { width: 100%; padding: 0.6rem 0.8rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; color: var(--primary); }
+    .total-tag { margin-top: 1rem; padding: 0.8rem; background: #f1f5f9; border-radius: 6px; text-align: center; font-weight: 600; color: var(--primary); }
+    .total-tag span { display: block; font-size: 1.5rem; color: var(--accent); margin-top: 0.2rem; }
+    .verdict-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 1.5rem; text-align: center; margin-bottom: 2rem; }
+    .verdict-box h3 { color: #065f46; font-size: 1.3rem; margin-bottom: 0.3rem; }
+    .verdict-box p { color: #047857; font-size: 1rem; }
+    .seo-guide { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.8rem; }
+    .seo-guide h2 { color: var(--primary); font-size: 1.3rem; margin-bottom: 0.8rem; }
+    .seo-guide p { margin-bottom: 0.8rem; font-size: 0.95rem; }
+    footer { text-align: center; padding: 2rem; font-size: 0.85rem; color: #64748b; border-top: 1px solid var(--border); margin-top: 3rem; }
+  </style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="back-link">← Back to mymultitool.co.uk</a>
+  <h1>UK Mobile Contract vs. SIM-Only Calculator</h1>
+  <p>Find out whether a pay-monthly phone contract or buying SIM-free saves you more money over 24 or 36 months.</p>
+</header>
+<main>
+  <div class="form-group" style="max-width: 300px; margin: 0 auto 1.5rem;">
+    <label for="months">Compare Over Contract Length</label>
+    <select id="months" onchange="calcMobile()">
+      <option value="24" selected>24 Months (2 Years)</option>
+      <option value="36">36 Months (3 Years)</option>
+      <option value="12">12 Months (1 Year)</option>
+    </select>
+  </div>
+  <div class="calc-grid">
+    <div class="panel">
+      <h2>📱 Option 1: Pay-Monthly Contract</h2>
+      <div class="form-group">
+        <label for="upfront">Upfront Phone Cost (£)</label>
+        <input type="number" id="upfront" value="50" min="0" oninput="calcMobile()">
+      </div>
+      <div class="form-group">
+        <label for="monthlyContract">Monthly Contract Bill (£)</label>
+        <input type="number" id="monthlyContract" value="48" min="0" oninput="calcMobile()">
+      </div>
+      <div class="total-tag">
+        Total Contract Cost
+        <span id="totalContract">£1,202.00</span>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>💳 Option 2: Buy Outright + SIM-Only</h2>
+      <div class="form-group">
+        <label for="phonePrice">SIM-Free Handset Price (£0 if keeping current phone)</label>
+        <input type="number" id="phonePrice" value="799" min="0" oninput="calcMobile()">
+      </div>
+      <div class="form-group">
+        <label for="simMonthly">Monthly SIM-Only Deal (£)</label>
+        <input type="number" id="simMonthly" value="10" min="0" oninput="calcMobile()">
+      </div>
+      <div class="total-tag">
+        Total Outright + SIM Cost
+        <span id="totalSim">£1,039.00</span>
+      </div>
+    </div>
+  </div>
+  <div class="verdict-box" id="verdictBox">
+    <h3 id="verdictTitle">SIM-Only Saves You £163.00</h3>
+    <p id="verdictText">Buying the phone outright and pairing it with a £10/month SIM is £6.79/month cheaper overall.</p>
+  </div>
+  <section class="seo-guide">
+    <h2>Should You Choose a UK Phone Contract or SIM-Only?</h2>
+    <p>When a major UK mobile network advertises a flagship smartphone for £45 or £50 a month, it can seem cheaper than paying £800 upfront. However, over a 24- or 36-month contract, bundled airtime and device finance often cost significantly more than separating the two.</p>
+    <p><strong>Remember mid-contract price rises:</strong> Under Ofcom rules, UK mobile providers must state any annual pounds-and-pence price increases clearly before you sign up. Meanwhile, 30-day rolling SIM-only networks like giffgaff, SMARTY, and VOXI let you switch or cancel anytime without exit fees.</p>
+  </section>
+</main>
+<footer>
+  <p>mymultitool.co.uk — Free UK mobile comparison calculator. Always check exact network terms and annual price rise schedules before signing a contract.</p>
+</footer>
+<script>
+  function formatGBP(val) { return '£' + val.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function calcMobile() {
+    const months = parseInt(document.getElementById('months').value) || 24;
+    const upfront = parseFloat(document.getElementById('upfront').value) || 0;
+    const monthlyContract = parseFloat(document.getElementById('monthlyContract').value) || 0;
+    const phonePrice = parseFloat(document.getElementById('phonePrice').value) || 0;
+    const simMonthly = parseFloat(document.getElementById('simMonthly').value) || 0;
+    const contractTotal = upfront + (monthlyContract * months);
+    const simTotal = phonePrice + (simMonthly * months);
+    const diff = Math.abs(contractTotal - simTotal);
+    const monthlyDiff = diff / months;
+    document.getElementById('totalContract').textContent = formatGBP(contractTotal);
+    document.getElementById('totalSim').textContent = formatGBP(simTotal);
+    const title = document.getElementById('verdictTitle');
+    const text = document.getElementById('verdictText');
+    if (simTotal < contractTotal) {
+      title.textContent = `SIM-Only Saves You ${formatGBP(diff)}`;
+      text.textContent = `Buying the phone outright and using a SIM-only plan saves ${formatGBP(monthlyDiff)} per month over ${months} months.`;
+    } else if (contractTotal < simTotal) {
+      title.textContent = `Pay-Monthly Contract Saves You ${formatGBP(diff)}`;
+      text.textContent = `This contract deal is ${formatGBP(monthlyDiff)} per month cheaper than buying the handset outright.`;
+    } else {
+      title.textContent = `Both Options Cost Exactly the Same`;
+      text.textContent = `SIM-only still gives you more flexibility to change data plans without being locked in.`;
+    }
+  }
+  calcMobile();
+</script>
+</body>
+</html>
