@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UK Appliance Electricity Cost Calculator – mymultitool.co.uk</title>
+  <meta name="description" content="Calculate how much your UK household appliances cost to run per hour, day, month, and year using UK electricity unit rates in pence per kWh.">
+  <style>
+    :root { --primary: #0f172a; --accent: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #334155; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--primary); color: #fff; padding: 2.5rem 1.5rem; text-align: center; }
+    header h1 { font-size: 2rem; margin-bottom: 0.5rem; letter-spacing: -0.5px; }
+    header p { max-width: 600px; margin: 0 auto; color: #cbd5e1; font-size: 1rem; }
+    nav { background: #1e293b; padding: 0.75rem 1.5rem; text-align: center; }
+    nav a { color: #93c5fd; text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+    nav a:hover { text-decoration: underline; }
+    main { max-width: 850px; margin: 2rem auto; padding: 0 1.5rem; }
+    .calc-card, .guide-card { background: var(--card); border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.75rem; margin-bottom: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    .form-group { margin-bottom: 1.25rem; }
+    label { display: block; font-weight: 600; color: var(--primary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+    select, input { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; color: var(--primary); background: #fff; }
+    select:focus, input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+    .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px solid #f1f5f9; }
+    .result-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 1rem; text-align: center; }
+    .result-box span { display: block; font-size: 0.85rem; color: #475569; font-weight: 600; margin-bottom: 0.25rem; }
+    .result-box strong { font-size: 1.5rem; color: var(--accent); }
+    .guide-card h2 { font-size: 1.4rem; color: var(--primary); margin-bottom: 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.4rem; }
+    .guide-card h3 { font-size: 1.15rem; color: var(--primary); margin: 1.25rem 0 0.5rem; }
+    .guide-card p { margin-bottom: 1rem; color: #475569; }
+    .guide-card ul { margin-left: 1.5rem; margin-bottom: 1rem; color: #475569; }
+    .guide-card li { margin-bottom: 0.4rem; }
+    footer { text-align: center; padding: 2rem; font-size: 0.85rem; color: #64748b; border-top: 1px solid #e2e8f0; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">&larr; Back to All Calculators</a>
+  </nav>
+
+  <header>
+    <h1>UK Appliance Electricity Cost Calculator</h1>
+    <p>Work out the exact running cost of your household appliances per hour, day, month, and year in pounds and pence.</p>
+  </header>
+
+  <main>
+    <section class="calc-card">
+      <div class="form-group">
+        <label for="preset">Choose a Common UK Appliance (Optional)</label>
+        <select id="preset">
+          <option value="">-- Custom Wattage --</option>
+          <option value="3000" selected>Electric Kettle (3000W)</option>
+          <option value="1500">Air Fryer (1500W)</option>
+          <option value="2000">Oil-Filled Radiator (2000W)</option>
+          <option value="2500">Tumble Dryer (2500W)</option>
+          <option value="2000">Washing Machine (2000W)</option>
+          <option value="1800">Dishwasher (1800W)</option>
+          <option value="2200">Electric Oven (2200W)</option>
+          <option value="900">Microwave (900W)</option>
+          <option value="150">Fridge Freezer Average (150W)</option>
+          <option value="100">LED TV 55-inch (100W)</option>
+          <option value="10">LED Light Bulb (10W)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="wattage">Appliance Wattage (W)</label>
+        <input type="number" id="wattage" value="3000" min="1" step="1">
+      </div>
+
+      <div class="form-group">
+        <label for="hours">Hours Used Per Day</label>
+        <input type="number" id="hours" value="0.25" min="0" max="24" step="0.05">
+      </div>
+
+      <div class="form-group">
+        <label for="rate">Electricity Unit Rate (pence per kWh)</label>
+        <input type="number" id="rate" value="24.5" min="0" step="0.01">
+      </div>
+
+      <div class="results-grid">
+        <div class="result-box">
+          <span>Cost Per Hour</span>
+          <strong id="cost-hour">£0.74</strong>
+        </div>
+        <div class="result-box">
+          <span>Cost Per Day</span>
+          <strong id="cost-day">£0.18</strong>
+        </div>
+        <div class="result-box">
+          <span>Cost Per Month</span>
+          <strong id="cost-month">£5.59</strong>
+        </div>
+        <div class="result-box">
+          <span>Cost Per Year</span>
+          <strong id="cost-year">£67.07</strong>
+        </div>
+      </div>
+    </section>
+
+    <article class="guide-card">
+      <h2>How UK Electricity Unit Rates Work</h2>
+      <p>In the UK, your energy supplier bills you for electricity based on kilowatt-hours (kWh). One kilowatt-hour is the amount of energy needed to run a 1,000-watt appliance for one full hour. Your energy tariff sets a fixed unit rate in pence per kWh, alongside a daily standing charge that covers the cost of connecting your home to the national grid.</p>
+      
+      <p>To calculate how much any household device costs to run, divide its wattage by 1,000 to get its kilowatt rating, then multiply that figure by your unit rate in pence. For example, a 3,000W kettle uses 3 kW of power. At a unit rate of 24.5p per kWh, boiling that kettle continuously for a full hour would cost 73.5p, though a typical two-minute boil costs just under 2.5p.</p>
+
+      <h3>Practical Tips to Lower Your Home Energy Bills</h3>
+      <ul>
+        <li><strong>Only boil the water you need:</strong> Overfilling a 3,000W kettle wastes both water and electricity every single day.</li>
+        <li><strong>Switch to an air fryer or microwave:</strong> Heating a full electric oven uses significantly more energy than cooking smaller meals in an air fryer for half the time.</li>
+        <li><strong>Wash clothes at 30°C:</strong> Heating water accounts for roughly 90% of a washing machine's energy consumption, so cooler cycles cut costs immediately.</li>
+        <li><strong>Eliminate vampire power:</strong> Devices left on standby—such as televisions, games consoles, and smart speakers—quietly draw electricity around the clock.</li>
+        <li><strong>Check your tariff and smart meter:</strong> Review your latest energy bill to enter your exact pence-per-kWh rate above, and check whether an Economy 7 or time-of-use tariff suits your routine.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <p>&copy; mymultitool.co.uk – Free UK &amp; Scottish Calculators and Everyday Utilities</p>
+  </footer>
+
+  <script>
+    const presetSelect = document.getElementById('preset');
+    const wattageInput = document.getElementById('wattage');
+    const hoursInput = document.getElementById('hours');
+    const rateInput = document.getElementById('rate');
+
+    const costHourEl = document.getElementById('cost-hour');
+    const costDayEl = document.getElementById('cost-day');
+    const costMonthEl = document.getElementById('cost-month');
+    const costYearEl = document.getElementById('cost-year');
+
+    function formatGBP(amount) {
+      return '£' + amount.toFixed(2);
+    }
+
+    function calculateCost() {
+      const watts = parseFloat(wattageInput.value) || 0;
+      const hours = parseFloat(hoursInput.value) || 0;
+      const ratePence = parseFloat(rateInput.value) || 0;
+
+      const kw = watts / 1000;
+      const costPerHour = (kw * ratePence) / 100;
+      const costPerDay = costPerHour * hours;
+      const costPerMonth = costPerDay * 30.44;
+      const costPerYear = costPerDay * 365;
+
+      costHourEl.textContent = formatGBP(costPerHour);
+      costDayEl.textContent = formatGBP(costPerDay);
+      costMonthEl.textContent = formatGBP(costPerMonth);
+      costYearEl.textContent = formatGBP(costPerYear);
+    }
+
+    presetSelect.addEventListener('change', function() {
+      if (this.value) {
+        wattageInput.value = this.value;
+        calculateCost();
+      }
+    });
+
+    wattageInput.addEventListener('input', function() {
+      presetSelect.value = '';
+      calculateCost();
+    });
+
+    hoursInput.addEventListener('input', calculateCost);
+    rateInput.addEventListener('input', calculateCost);
+
+    calculateCost();
+  </script>
+</body>
+</html>
