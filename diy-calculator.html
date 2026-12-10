@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK DIY Paint, Wallpaper, Tile & Slab Calculator — mymultitool.co.uk</title>
+  <meta name="description" content="Calculate how much paint, wallpaper rolls, wall/floor tiles, or patio slabs you need in metres and centimetres. Built for UK homes and gardens." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --accent-bg: #eff6ff;
+      --accent-border: #bfdbfe;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+    }
+    .nav-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+    .back-link { font-size: 0.9rem; color: var(--primary); text-decoration: none; font-weight: 500; }
+    .back-link:hover { text-decoration: underline; }
+    main { max-width: 820px; margin: 2rem auto; padding: 0 1rem; }
+    .hero { margin-bottom: 1.5rem; }
+    .hero h1 { font-size: 1.75rem; margin: 0 0 0.4rem; }
+    .hero p { color: var(--muted); margin: 0; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-bottom: 1.25rem; }
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--text); }
+    .tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .field { display: flex; flex-direction: column; }
+    label { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--text); }
+    .hint { font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; }
+    input, select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .section-divider { border: 0; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+    .result-box {
+      margin-top: 1.5rem;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .result-main { font-size: 1.5rem; font-weight: 800; color: var(--primary); margin: 0 0 0.35rem; }
+    .result-sub { font-size: 0.92rem; color: var(--text); margin: 0; }
+    .hidden { display: none; }
+    footer {
+      max-width: 820px;
+      margin: 2.5rem auto;
+      padding: 0 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav-wrap">
+    <a href="/" class="brand">mymultitool.co.uk</a>
+    <a href="/" class="back-link">&larr; All Calculators</a>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <h1>Home &amp; Garden Material Calculator</h1>
+    <p>Work out how much paint, wallpaper, tiles, or paving slabs you need in metric UK measurements.</p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="paint" onclick="switchTab('paint')">Paint</button>
+    <button class="tab-btn" data-tab="wallpaper" onclick="switchTab('wallpaper')">Wallpaper</button>
+    <button class="tab-btn" data-tab="tiles" onclick="switchTab('tiles')">Tiles</button>
+    <button class="tab-btn" data-tab="slabs" onclick="switchTab('slabs')">Patio Slabs</button>
+  </div>
+  <div class="card">
+    <div class="grid-2">
+      <div class="field">
+        <label id="dim1-label" for="dim1">Total Wall Width / Perimeter (m)</label>
+        <input type="number" id="dim1" value="12" min="0.1" step="0.1" oninput="calculate()" />
+        <span class="hint" id="dim1-hint">Add the widths of all walls you are covering</span>
+      </div>
+      <div class="field">
+        <label id="dim2-label" for="dim2">Wall Height / Length (m)</label>
+        <input type="number" id="dim2" value="2.4" min="0.1" step="0.1" oninput="calculate()" />
+        <span class="hint" id="dim2-hint">Standard UK ceiling height is ~2.4m</span>
+      </div>
+    </div>
+    <div class="grid-2" id="deductions-row">
+      <div class="field">
+        <label for="doors">Standard Doors to Subtract</label>
+        <input type="number" id="doors" value="1" min="0" step="1" oninput="calculate()" />
+        <span class="hint">Deducts ~1.6m² per standard UK door</span>
+      </div>
+      <div class="field">
+        <label for="windows">Standard Windows to Subtract</label>
+        <input type="number" id="windows" value="1" min="0" step="1" oninput="calculate()" />
+        <span class="hint">Deducts ~1.4m² per average window</span>
+      </div>
+    </div>
+    <hr class="section-divider" />
+    <div id="panel-paint">
+      <div class="grid-2">
+        <div class="field">
+          <label for="coats">Number of Coats</label>
+          <select id="coats" onchange="calculate()">
+            <option value="1">1 Coat (freshen up)</option>
+            <option value="2" selected>2 Coats (standard)</option>
+            <option value="3">3 Coats (drastic colour change / bare plaster)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="coverage">Paint Coverage (m² per Litre)</label>
+          <input type="number" id="coverage" value="12" min="1" step="1" oninput="calculate()" />
+          <span class="hint">Most UK emulsions cover 10–14m² per litre</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-wallpaper" class="hidden">
+      <div class="grid-2">
+        <div class="field">
+          <label for="roll-length">Roll Length (m)</label>
+          <input type="number" id="roll-length" value="10.05" min="1" step="0.05" oninput="calculate()" />
+          <span class="hint">Standard UK roll is 10.05m</span>
+        </div>
+        <div class="field">
+          <label for="roll-width">Roll Width (cm)</label>
+          <input type="number" id="roll-width" value="53" min="10" step="1" oninput="calculate()" />
+          <span class="hint">Standard UK roll is 53cm</span>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="pattern-repeat">Pattern Repeat (cm)</label>
+          <input type="number" id="pattern-repeat" value="0" min="0" step="1" oninput="calculate()" />
+          <span class="hint">Enter 0 for plain/free match wallpaper</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-tiles" class="hidden">
+      <div class="grid-2">
+        <div class="field">
+          <label for="tile-w">Tile Width (cm)</label>
+          <input type="number" id="tile-w" value="30" min="1" step="0.5" oninput="calculate()" />
+        </div>
+        <div class="field">
+          <label for="tile-h">Tile Length / Height (cm)</label>
+          <input type="number" id="tile-h" value="60" min="1" step="0.5" oninput="calculate()" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="tile-wastage">Extra for Cuts &amp; Breakages (%)</label>
+          <select id="tile-wastage" onchange="calculate()">
+            <option value="10" selected>10% (Standard straight lay)</option>
+            <option value="15">15% (Herringbone / diagonal / tricky corners)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-slabs" class="hidden">
+      <div class="grid-2">
+        <div class="field">
+          <label for="slab-w">Slab Width (mm)</label>
+          <input type="number" id="slab-w" value="600" min="50" step="10" oninput="calculate()" />
+          <span class="hint">Common UK sizes: 450mm, 600mm, 900mm</span>
+        </div>
+        <div class="field">
+          <label for="slab-l">Slab Length (mm)</label>
+          <input type="number" id="slab-l" value="600" min="50" step="10" oninput="calculate()" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="joint-gap">Mortar Joint Gap (mm)</label>
+          <input type="number" id="joint-gap" value="10" min="0" step="1" oninput="calculate()" />
+          <span class="hint">Usually 10mm–15mm for garden paving</span>
+        </div>
+        <div class="field">
+          <label for="slab-wastage">Extra for Cuts &amp; Breakages (%)</label>
+          <select id="slab-wastage" onchange="calculate()">
+            <option value="5">5% (Simple square/rectangle patio)</option>
+            <option value="10" selected>10% (Standard allowance)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-box">
+      <p class="result-main" id="result-title">4.3 Litres of Paint</p>
+      <p class="result-sub" id="result-detail">Net area: 25.8 m² across 2 coat(s). One 5L tub is the most economical choice.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  mymultitool.co.uk — Free online utilities for Scotland and the UK. Always allow a little extra for uneven surfaces or pattern matching.
+</footer>
+
+<script>
+  let currentTab = 'paint';
+
+  function switchTab(tab) {
+    currentTab = tab;
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tab);
+    });
+    ['paint', 'wallpaper', 'tiles', 'slabs'].forEach(panel => {
+      document.getElementById('panel-' + panel).classList.toggle('hidden', panel !== tab);
+    });
+
+    const dim1Label = document.getElementById('dim1-label');
+    const dim1Hint = document.getElementById('dim1-hint');
+    const dim2Label = document.getElementById('dim2-label');
+    const dim2Hint = document.getElementById('dim2-hint');
+    const deductionsRow = document.getElementById('deductions-row');
+
+    if (tab === 'slabs') {
+      dim1Label.textContent = 'Patio / Path Width (m)';
+      dim1Hint.textContent = 'Measure the width of the area to pave';
+      dim2Label.textContent = 'Patio / Path Length (m)';
+      dim2Hint.textContent = 'Measure the length of the area to pave';
+      deductionsRow.classList.add('hidden');
+    } else if (tab === 'tiles') {
+      dim1Label.textContent = 'Area Width (m)';
+      dim1Hint.textContent = 'Total width of walls or floor';
+      dim2Label.textContent = 'Area Height / Length (m)';
+      dim2Hint.textContent = 'Height of wall or length of floor';
+      deductionsRow.classList.remove('hidden');
+    } else {
+      dim1Label.textContent = 'Total Wall Width / Perimeter (m)';
+      dim1Hint.textContent = 'Add the widths of all walls you are covering';
+      dim2Label.textContent = 'Wall Height (m)';
+      dim2Hint.textContent = 'Standard UK ceiling height is ~2.4m';
+      deductionsRow.classList.remove('hidden');
+    }
+    calculate();
+  }
+
+  function calculate() {
+    const dim1 = parseFloat(document.getElementById('dim1').value) || 0;
+    const dim2 = parseFloat(document.getElementById('dim2').value) || 0;
+    const doors = parseInt(document.getElementById('doors').value) || 0;
+    const windows = parseInt(document.getElementById('windows').value) || 0;
+
+    const grossArea = dim1 * dim2;
+    const deductions = (currentTab === 'slabs') ? 0 : (doors * 1.6) + (windows * 1.4);
+    const netArea = Math.max(0, grossArea - deductions);
+
+    const titleEl = document.getElementById('result-title');
+    const detailEl = document.getElementById('result-detail');
+
+    if (currentTab === 'paint') {
+      const coats = parseInt(document.getElementById('coats').value) || 2;
+      const coverage = parseFloat(document.getElementById('coverage').value) || 12;
+      const litres = (netArea * coats) / coverage;
+
+      let tinAdvice = '';
+      if (litres <= 1) tinAdvice = 'One 1L tin should be enough.';
+      else if (litres <= 2.5) tinAdvice = 'One 2.5L tin is ideal.';
+      else if (litres <= 5) tinAdvice = 'One 5L tub is the most economical choice.';
+      else {
+        const fiveLitreTubs = Math.ceil(litres / 5);
+        tinAdvice = 'Buy ' + fiveLitreTubs + ' x 5L tubs (or mix 5L and 2.5L tins).';
+      }
+
+      titleEl.textContent = litres.toFixed(1) + ' Litres of Paint';
+      detailEl.textContent = 'Net area: ' + netArea.toFixed(1) + ' m² across ' + coats + ' coat(s). ' + tinAdvice;
+
+    } else if (currentTab === 'wallpaper') {
+      const rollLength = parseFloat(document.getElementById('roll-length').value) || 10.05;
+      const rollWidthM = (parseFloat(document.getElementById('roll-width').value) || 53) / 100;
+      const repeatM = (parseFloat(document.getElementById('pattern-repeat').value) || 0) / 100;
+
+      const effectiveWidth = Math.max(0, dim1 - (doors * 0.8) - (windows * 0.7));
+      const dropsNeeded = Math.ceil(effectiveWidth / rollWidthM);
+
+      const dropLength = dim2 + 0.10 + repeatM;
+      const dropsPerRoll = Math.max(1, Math.floor(rollLength / dropLength));
+      const rollsNeeded = Math.ceil(dropsNeeded / dropsPerRoll);
+
+      titleEl.textContent = rollsNeeded + ' Roll' + (rollsNeeded === 1 ? '' : 's') + ' of Wallpaper';
+      detailEl.textContent = 'Covers ~' + dropsNeeded + ' vertical drops (' + dropsPerRoll + ' drops per roll, including trimming & pattern repeat).';
+
+    } else if (currentTab === 'tiles') {
+      const tileWm = (parseFloat(document.getElementById('tile-w').value) || 30) / 100;
+      const tileHm = (parseFloat(document.getElementById('tile-h').value) || 60) / 100;
+      const wastage = parseFloat(document.getElementById('tile-wastage').value) || 10;
+
+      const tileArea = tileWm * tileHm;
+      const areaWithWastage = netArea * (1 + wastage / 100);
+      const tilesNeeded = tileArea > 0 ? Math.ceil(areaWithWastage / tileArea) : 0;
+
+      titleEl.textContent = tilesNeeded + ' Tiles Needed';
+      detailEl.textContent = 'Net area: ' + netArea.toFixed(2) + ' m² (+' + wastage + '% wastage = ' + areaWithWastage.toFixed(2) + ' m² total coverage).';
+
+    } else if (currentTab === 'slabs') {
+      const slabW = parseFloat(document.getElementById('slab-w').value) || 600;
+      const slabL = parseFloat(document.getElementById('slab-l').value) || 600;
+      const joint = parseFloat(document.getElementById('joint-gap').value) || 10;
+      const wastage = parseFloat(document.getElementById('slab-wastage').value) || 10;
+
+      const effectiveSlabArea = ((slabW + joint) / 1000) * ((slabL + joint) / 1000);
+      const areaWithWastage = grossArea * (1 + wastage / 100);
+      const slabsNeeded = effectiveSlabArea > 0 ? Math.ceil(areaWithWastage / effectiveSlabArea) : 0;
+
+      titleEl.textContent = slabsNeeded + ' Paving Slabs';
+      detailEl.textContent = 'Patio area: ' + grossArea.toFixed(2) + ' m² (includes ' + joint + 'mm mortar joints and +' + wastage + '% wastage).';
+    }
+  }
+
+  calculate();
+</script>
+</body>
+</html>
