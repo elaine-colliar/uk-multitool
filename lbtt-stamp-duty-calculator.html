@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UK Property Tax Calculator: Scottish LBTT, SDLT &amp; Welsh LTT — mymultitool.co.uk</title>
+  <title>Scottish LBTT, Stamp Duty &amp; Welsh LTT Calculator — mymultitool.co.uk</title>
   <style>
     :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --primary:#1d4ed8; --accent:#eff6ff; }
     * { box-sizing:border-box; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; margin:0; padding:1.5rem 1rem; }
-    .container { max-width:760px; margin:0 auto; }
-    .back-link { display:inline-block; margin-bottom:1rem; color:var(--primary); text-decoration:none; font-weight:500; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; margin:0; }
+    header { background:#0f172a; color:#fff; text-align:center; padding:2.25rem 1rem; }
+    header h1 { margin:0 0 0.5rem; font-size:1.75rem; }
+    header p { margin:0 auto; max-width:600px; color:#cbd5e1; font-size:0.95rem; }
+    .container { max-width:760px; margin:1.5rem auto; padding:0 1rem; }
+    .back-link { display:inline-block; margin-bottom:1rem; color:var(--primary); text-decoration:none; font-weight:600; font-size:0.95rem; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.25rem; }
-    h1 { font-size:1.55rem; margin:0 0 0.4rem; }
+    .card h2 { font-size:1.4rem; margin:0 0 0.35rem; }
     .subtitle { color:var(--muted); margin:0 0 1.5rem; font-size:0.95rem; }
     .grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
     @media (max-width:600px) { .grid { grid-template-columns:1fr; } }
@@ -28,14 +31,19 @@
     th { color:var(--muted); font-weight:600; font-size:0.8rem; text-transform:uppercase; }
     td.num, th.num { text-align:right; }
     .note { font-size:0.85rem; color:var(--muted); margin-top:1rem; }
-    .disclaimer { font-size:0.8rem; color:var(--muted); text-align:center; margin-top:1.5rem; }
+    footer { text-align:center; font-size:0.8rem; color:var(--muted); padding:1.5rem 1rem 2.5rem; }
   </style>
 </head>
 <body>
+  <header>
+    <h1>mymultitool.co.uk</h1>
+    <p>Free, instant calculators and everyday utilities built for Scotland and the UK. Check HMRC tax, convert live currencies, and compare household bills in seconds.</p>
+  </header>
+
   <div class="container">
-    <a href="/" class="back-link">&larr; Back to mymultitool.co.uk</a>
+    <a href="index.html" class="back-link">&larr; All Calculators</a>
     <div class="card">
-      <h1>Scottish LBTT, Stamp Duty &amp; Welsh LTT Calculator</h1>
+      <h2>Scottish LBTT, Stamp Duty &amp; Welsh LTT Calculator</h2>
       <p class="subtitle">2026/27 residential and commercial property tax rates across Scotland, England, Northern Ireland, and Wales.</p>
       <div class="grid">
         <div class="field">
@@ -97,8 +105,13 @@
       </table>
       <p class="note" id="reliefNote"></p>
     </div>
-    <p class="disclaimer">mymultitool.co.uk &mdash; Free online utilities for Scotland and the UK. Always verify official tax figures with Revenue Scotland, HMRC, or the Welsh Revenue Authority.</p>
   </div>
+
+  <footer>
+    mymultitool.co.uk &mdash; Free online utilities for Scotland and the UK. Always verify official tax figures with Revenue Scotland, HMRC, or the Welsh Revenue Authority.
+  </footer>
+
   <script src="lbtt-calculator.js"></script>
 </body>
 </html>
+
