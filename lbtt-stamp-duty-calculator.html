@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scottish LBTT &amp; UK Stamp Duty Calculator — mymultitool.co.uk</title>
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --primary:#1d4ed8; --accent:#eff6ff; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; margin:0; padding:1.5rem 1rem; }
+    .container { max-width:760px; margin:0 auto; }
+    .back-link { display:inline-block; margin-bottom:1rem; color:var(--primary); text-decoration:none; font-weight:500; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.25rem; }
+    h1 { font-size:1.6rem; margin:0 0 0.4rem; }
+    .subtitle { color:var(--muted); margin:0 0 1.5rem; font-size:0.95rem; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    @media (max-width:600px) { .grid { grid-template-columns:1fr; } }
+    .field { margin-bottom:1rem; }
+    label { display:block; font-weight:600; font-size:0.9rem; margin-bottom:0.35rem; }
+    input[type="number"], select { width:100%; padding:0.65rem 0.75rem; font-size:1rem; border:1px solid #cbd5e1; border-radius:8px; background:#fff; }
+    .checkbox-group { display:flex; align-items:flex-start; gap:0.5rem; margin-top:0.5rem; font-size:0.9rem; color:var(--muted); }
+    .summary-box { background:var(--accent); border:1px solid #bfdbfe; border-radius:10px; padding:1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem; }
+    .total-label { font-size:0.9rem; color:var(--muted); font-weight:600; }
+    .total-amount { font-size:2rem; font-weight:800; color:var(--primary); }
+    .effective-rate { font-size:0.95rem; font-weight:600; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+    th, td { text-align:left; padding:0.6rem 0.5rem; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-weight:600; font-size:0.8rem; text-transform:uppercase; }
+    td.num, th.num { text-align:right; }
+    .note { font-size:0.85rem; color:var(--muted); margin-top:1rem; }
+    .disclaimer { font-size:0.8rem; color:var(--muted); text-align:center; margin-top:1.5rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-link">&larr; Back to mymultitool.co.uk</a>
+    <div class="card">
+      <h1>Scottish LBTT &amp; Stamp Duty Calculator</h1>
+      <p class="subtitle">2026/27 residential property tax rates for Scotland (LBTT &amp; ADS) and England &amp; Northern Ireland (SDLT).</p>
+      <div class="grid">
+        <div class="field">
+          <label for="region">Nation / Tax System</label>
+          <select id="region">
+            <option value="scotland" selected>Scotland (LBTT)</option>
+            <option value="england">England &amp; N. Ireland (SDLT)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="price">Property Purchase Price (&pound;)</label>
+          <input type="number" id="price" value="250000" min="0" step="1000" />
+        </div>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="buyerType">Buyer Status</label>
+          <select id="buyerType">
+            <option value="standard" selected>Moving Home (Main Residence)</option>
+            <option value="ftb">First-Time Buyer</option>
+            <option value="additional">Additional Property / Buy-to-Let</option>
+          </select>
+        </div>
+        <div class="field" id="nonResidentWrapper" style="display:none;">
+          <label>&nbsp;</label>
+          <label class="checkbox-group">
+            <input type="checkbox" id="nonResident" />
+            <span>Non-UK resident buyer (+2% SDLT surcharge)</span>
+          </label>
+        </div>
+      </div>
+      <div class="summary-box">
+        <div>
+          <div class="total-label" id="taxName">Total Scottish LBTT Payable</div>
+          <div class="total-amount" id="totalTax">&pound;2,100</div>
+        </div>
+        <div>
+          <div class="total-label">Effective Tax Rate</div>
+          <div class="effective-rate" id="effectiveRate">0.84%</div>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Tax Band</th>
+            <th class="num">Rate</th>
+            <th class="num">Taxable Slice</th>
+            <th class="num">Tax Due</th>
+          </tr>
+        </thead>
+        <tbody id="breakdownBody"></tbody>
+      </table>
+      <p class="note" id="reliefNote"></p>
+    </div>
+    <p class="disclaimer">mymultitool.co.uk &mdash; Free online utilities for Scotland and the UK. Always verify official tax figures with Revenue Scotland or HMRC before making decisions.</p>
+  </div>
+  <script src="lbtt-calculator.js"></script>
+</body>
+</html>
