@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scottish LBTT &amp; UK Stamp Duty Calculator — mymultitool.co.uk</title>
+  <title>UK Property Tax Calculator: Scottish LBTT, SDLT &amp; Welsh LTT — mymultitool.co.uk</title>
   <style>
     :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --primary:#1d4ed8; --accent:#eff6ff; }
     * { box-sizing:border-box; }
@@ -11,7 +11,7 @@
     .container { max-width:760px; margin:0 auto; }
     .back-link { display:inline-block; margin-bottom:1rem; color:var(--primary); text-decoration:none; font-weight:500; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.25rem; }
-    h1 { font-size:1.6rem; margin:0 0 0.4rem; }
+    h1 { font-size:1.55rem; margin:0 0 0.4rem; }
     .subtitle { color:var(--muted); margin:0 0 1.5rem; font-size:0.95rem; }
     .grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
     @media (max-width:600px) { .grid { grid-template-columns:1fr; } }
@@ -35,23 +35,31 @@
   <div class="container">
     <a href="/" class="back-link">&larr; Back to mymultitool.co.uk</a>
     <div class="card">
-      <h1>Scottish LBTT &amp; Stamp Duty Calculator</h1>
-      <p class="subtitle">2026/27 residential property tax rates for Scotland (LBTT &amp; ADS) and England &amp; Northern Ireland (SDLT).</p>
+      <h1>Scottish LBTT, Stamp Duty &amp; Welsh LTT Calculator</h1>
+      <p class="subtitle">2026/27 residential and commercial property tax rates across Scotland, England, Northern Ireland, and Wales.</p>
       <div class="grid">
         <div class="field">
           <label for="region">Nation / Tax System</label>
           <select id="region">
             <option value="scotland" selected>Scotland (LBTT)</option>
             <option value="england">England &amp; N. Ireland (SDLT)</option>
+            <option value="wales">Wales (LTT)</option>
           </select>
         </div>
         <div class="field">
-          <label for="price">Property Purchase Price (&pound;)</label>
-          <input type="number" id="price" value="250000" min="0" step="1000" />
+          <label for="propType">Property Type</label>
+          <select id="propType">
+            <option value="residential" selected>Residential</option>
+            <option value="commercial">Commercial / Non-Residential</option>
+          </select>
         </div>
       </div>
       <div class="grid">
         <div class="field">
+          <label for="price">Purchase Price (&pound;)</label>
+          <input type="number" id="price" value="250000" min="0" step="1000" />
+        </div>
+        <div class="field" id="buyerTypeWrapper">
           <label for="buyerType">Buyer Status</label>
           <select id="buyerType">
             <option value="standard" selected>Moving Home (Main Residence)</option>
@@ -59,13 +67,12 @@
             <option value="additional">Additional Property / Buy-to-Let</option>
           </select>
         </div>
-        <div class="field" id="nonResidentWrapper" style="display:none;">
-          <label>&nbsp;</label>
-          <label class="checkbox-group">
-            <input type="checkbox" id="nonResident" />
-            <span>Non-UK resident buyer (+2% SDLT surcharge)</span>
-          </label>
-        </div>
+      </div>
+      <div class="field" id="nonResidentWrapper" style="display:none;">
+        <label class="checkbox-group">
+          <input type="checkbox" id="nonResident" />
+          <span>Non-UK resident buyer (+2% SDLT surcharge)</span>
+        </label>
       </div>
       <div class="summary-box">
         <div>
@@ -90,7 +97,7 @@
       </table>
       <p class="note" id="reliefNote"></p>
     </div>
-    <p class="disclaimer">mymultitool.co.uk &mdash; Free online utilities for Scotland and the UK. Always verify official tax figures with Revenue Scotland or HMRC before making decisions.</p>
+    <p class="disclaimer">mymultitool.co.uk &mdash; Free online utilities for Scotland and the UK. Always verify official tax figures with Revenue Scotland, HMRC, or the Welsh Revenue Authority.</p>
   </div>
   <script src="lbtt-calculator.js"></script>
 </body>
