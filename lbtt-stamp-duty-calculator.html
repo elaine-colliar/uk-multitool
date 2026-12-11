@@ -79,7 +79,18 @@
     td.num, th.num { text-align:right; }
     .note { font-size:0.85rem; color:var(--muted); margin-top:1rem; }
     footer { text-align:center; font-size:0.8rem; color:var(--muted); padding:1.5rem 1rem 2.5rem; }
-  </style>
+ .guide-card h2 { font-size: 1.25rem; margin: 0 0 0.75rem; }
+.guide-card h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+.guide-card p { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.85rem; }
+.guide-card table { margin-bottom: 1rem; }
+details { border-bottom: 1px solid var(--border); padding: 0.85rem 0; }
+details:last-of-type { border-bottom: none; padding-bottom: 0; }
+summary { font-weight: 600; font-size: 0.95rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.2rem; color: var(--primary); font-weight: 700; margin-left: 0.75rem; }
+details[open] summary::after { content: "\2212"; }
+details p { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.9rem; }
+ </style>
 </head>
 <body>
   <header>
