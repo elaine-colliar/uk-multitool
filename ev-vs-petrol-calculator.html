@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK EV vs. Petrol &amp; Diesel Cost Calculator (2026/27) — mymultitool.co.uk</title>
+  <meta name="description" content="Free UK EV vs Petrol and Diesel Cost Calculator. Compare pence per mile, home EV tariff vs public charging, 2026/27 VED road tax, and total ownership savings over 1 to 8 years." />
+  <link rel="canonical" href="https://mymultitool.co.uk" />
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --primary:#1d4ed8; --accent:#eff6ff; --green:#15803d; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; margin:0; }
+    header { background:#0f172a; color:#fff; text-align:center; padding:2.25rem 1rem; }
+    header h1 { margin:0 0 0.5rem; font-size:1.75rem; }
+    header p { margin:0 auto; max-width:600px; color:#cbd5e1; font-size:0.95rem; }
+    .container { max-width:800px; margin:1.5rem auto; padding:0 1rem; }
+    .back-link { display:inline-block; margin-bottom:1rem; color:var(--primary); text-decoration:none; font-weight:600; font-size:0.95rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.25rem; }
+    .card h2 { font-size:1.4rem; margin:0 0 0.35rem; }
+    .card h3 { font-size:1.05rem; margin:1.25rem 0 0.75rem; color:var(--text); border-bottom:1px solid var(--border); padding-bottom:0.35rem; }
+    .subtitle { color:var(--muted); margin:0 0 1.25rem; font-size:0.95rem; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+    @media (max-width:650px) { .grid, .grid-3 { grid-template-columns:1fr; } }
+    .field { margin-bottom:0.75rem; }
+    label { display:block; font-weight:600; font-size:0.88rem; margin-bottom:0.3rem; }
+    input[type="number"], select { width:100%; padding:0.6rem 0.75rem; font-size:0.95rem; border:1px solid #cbd5e1; border-radius:8px; background:#fff; }
+    .summary-box { background:var(--accent); border:1px solid #bfdbfe; border-radius:10px; padding:1.25rem; margin:1.25rem 0; }
+    .verdict { font-size:1.2rem; font-weight:800; color:var(--primary); margin-bottom:0.35rem; }
+    .verdict-sub { font-size:0.92rem; color:var(--text); margin:0; }
+    .stats-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; margin-top:1rem; padding-top:1rem; border-top:1px solid #bfdbfe; }
+    @media (max-width:650px) { .stats-row { grid-template-columns:1fr; } }
+    .stat-label { font-size:0.8rem; color:var(--muted); font-weight:600; text-transform:uppercase; }
+    .stat-val { font-size:1.25rem; font-weight:700; color:var(--text); }
+    table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:0.5rem; }
+    th, td { text-align:left; padding:0.6rem 0.45rem; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-weight:600; font-size:0.78rem; text-transform:uppercase; }
+    td.num, th.num { text-align:right; }
+    .win-ev { color:var(--green); font-weight:700; }
+    .win-ice { color:var(--primary); font-weight:700; }
+    .note { font-size:0.84rem; color:var(--muted); margin-top:1rem; }
+    footer { text-align:center; font-size:0.8rem; color:var(--muted); padding:1.5rem 1rem 2.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>mymultitool.co.uk</h1>
+    <p>Free, instant calculators and everyday utilities built for Scotland and the UK. Check HMRC tax, convert live currencies, and compare household bills in seconds.</p>
+  </header>
+
+  <div class="container">
+    <a href="index.html" class="back-link">&larr; All Calculators</a>
+    <div class="card">
+      <h2>UK EV vs. Petrol / Diesel Cost Calculator</h2>
+      <p class="subtitle">Compare fuel vs. charging costs, pence per mile, 2026/27 VED car tax, and total ownership savings over 1 to 8 years.</p>
+
+      <div class="grid">
+        <div class="field">
+          <label for="annualMiles">Annual Mileage (miles/yr)</label>
+          <input type="number" id="annualMiles" value="9000" min="500" step="500" />
+        </div>
+        <div class="field">
+          <label for="years">Ownership Period (Years)</label>
+          <select id="years">
+            <option value="1">1 Year</option>
+            <option value="3">3 Years</option>
+            <option value="4" selected>4 Years</option>
+            <option value="5">5 Years</option>
+            <option value="8">8 Years</option>
+          </select>
+        </div>
+      </div>
+
+      <h3>Electric Vehicle (EV)</h3>
+      <div class="grid-3">
+        <div class="field">
+          <label for="evEfficiency">Efficiency (miles / kWh)</label>
+          <input type="number" id="evEfficiency" value="3.8" min="1.5" max="7" step="0.1" />
+        </div>
+        <div class="field">
+          <label for="homeShare">Home Charging Share (%)</label>
+          <input type="number" id="homeShare" value="85" min="0" max="100" step="5" />
+        </div>
+        <div class="field">
+          <label for="homeTariff">Home Rate (p / kWh)</label>
+          <input type="number" id="homeTariff" value="7.5" min="1" max="100" step="0.5" />
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="publicTariff">Public Rapid Rate (p / kWh)</label>
+          <input type="number" id="publicTariff" value="79" min="10" max="150" step="1" />
+        </div>
+        <div class="field">
+          <label for="evPrice">EV Purchase Price (&pound;)</label>
+          <input type="number" id="evPrice" value="32000" min="0" step="500" />
+        </div>
+        <div class="field">
+          <label for="evMaint">EV Servicing &amp; Tyres (&pound;/yr)</label>
+          <input type="number" id="evMaint" value="320" min="0" step="20" />
+        </div>
+      </div>
+
+      <h3>Petrol or Diesel Car</h3>
+      <div class="grid-3">
+        <div class="field">
+          <label for="fuelType">Fuel Type</label>
+          <select id="fuelType">
+            <option value="petrol" selected>Petrol (E10)</option>
+            <option value="diesel">Diesel (B7)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fuelPrice">Pump Price (p / litre)</label>
+          <input type="number" id="fuelPrice" value="149.4" min="50" max="300" step="0.5" />
+        </div>
+        <div class="field">
+          <label for="mpg">Real-World MPG (UK)</label>
+          <input type="number" id="mpg" value="44" min="10" max="120" step="1" />
+        </div>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="icePrice">Petrol/Diesel Purchase Price (&pound;)</label>
+          <input type="number" id="icePrice" value="27000" min="0" step="500" />
+        </div>
+        <div class="field">
+          <label for="iceMaint">Servicing &amp; Repairs (&pound;/yr)</label>
+          <input type="number" id="iceMaint" value="480" min="0" step="20" />
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div class="verdict" id="verdictTitle">An EV saves &pound;1,142/yr in running costs</div>
+        <p class="verdict-sub" id="verdictDetail"></p>
+        <div class="stats-row">
+          <div>
+            <div class="stat-label">EV Energy Cost / Mile</div>
+            <div class="stat-val" id="evPpm">4.8p</div>
+          </div>
+          <div>
+            <div class="stat-label">Fuel Cost / Mile</div>
+            <div class="stat-val" id="icePpm">15.4p</div>
+          </div>
+          <div>
+            <div class="stat-label" id="netHorizonLabel">4-Year Total Difference</div>
+            <div class="stat-val" id="netHorizonVal">&pound;0</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Annual &amp; Multi-Year Cost Breakdown</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Cost Category</th>
+            <th class="num">Electric (EV)</th>
+            <th class="num" id="iceColHeader">Petrol Car</th>
+            <th class="num">EV Difference</th>
+          </tr>
+        </thead>
+        <tbody id="breakdownBody"></tbody>
+      </table>
+
+      <p class="note" id="vedNote"></p>
+    </div>
+  </div>
+
+  <footer>
+    mymultitool.co.uk &mdash; Free online utilities for Scotland and the UK. Always verify current fuel, tariff, and DVLA VED rates before buying.
+  </footer>
+
+  <script src="ev-vs-petrol.js"></script>
+</body>
+</html>
