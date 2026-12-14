@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK Rent vs. Buy Calculator (2026/27) — mymultitool.co.uk</title>
+  <meta name="description" content="Free UK Rent vs. Buy Calculator. Compare the net cost, equity, and investment savings of renting vs buying in Scotland, England, Wales, and NI over 1 to 25 years." />
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --primary:#1d4ed8; --accent:#eff6ff; --green:#15803d; --green-bg:#f0fdf4; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; margin:0; }
+    header { background:#0f172a; color:#fff; text-align:center; padding:2.25rem 1rem; }
+    header h1 { margin:0 0 0.5rem; font-size:1.75rem; }
+    header p { margin:0 auto; max-width:600px; color:#cbd5e1; font-size:0.95rem; }
+    .container { max-width:800px; margin:1.5rem auto; padding:0 1rem; }
+    .back-link { display:inline-block; margin-bottom:1rem; color:var(--primary); text-decoration:none; font-weight:600; font-size:0.95rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.25rem; }
+    .card h2 { font-size:1.4rem; margin:0 0 0.35rem; }
+    .card h3 { font-size:1.05rem; margin:1.25rem 0 0.75rem; color:var(--text); border-bottom:1px solid var(--border); padding-bottom:0.35rem; }
+    .subtitle { color:var(--muted); margin:0 0 1.25rem; font-size:0.95rem; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+    @media (max-width:650px) { .grid, .grid-3 { grid-template-columns:1fr; } }
+    .field { margin-bottom:0.75rem; }
+    label { display:block; font-weight:600; font-size:0.88rem; margin-bottom:0.3rem; }
+    input[type="number"], select { width:100%; padding:0.6rem 0.75rem; font-size:0.95rem; border:1px solid #cbd5e1; border-radius:8px; background:#fff; }
+    .summary-box { background:var(--accent); border:1px solid #bfdbfe; border-radius:10px; padding:1.25rem; margin:1.25rem 0; }
+    .verdict { font-size:1.2rem; font-weight:800; color:var(--primary); margin-bottom:0.35rem; }
+    .verdict-sub { font-size:0.92rem; color:var(--text); margin:0; }
+    .stats-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem; padding-top:1rem; border-top:1px solid #bfdbfe; }
+    .stat-label { font-size:0.82rem; color:var(--muted); font-weight:600; text-transform:uppercase; }
+    .stat-val { font-size:1.35rem; font-weight:700; color:var(--text); }
+    table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:0.5rem; }
+    th, td { text-align:left; padding:0.6rem 0.45rem; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-weight:600; font-size:0.78rem; text-transform:uppercase; }
+    td.num, th.num { text-align:right; }
+    .win-buy { color:var(--primary); font-weight:700; }
+    .win-rent { color:var(--green); font-weight:700; }
+    .note { font-size:0.84rem; color:var(--muted); margin-top:1rem; }
+    footer { text-align:center; font-size:0.8rem; color:var(--muted); padding:1.5rem 1rem 2.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>mymultitool.co.uk</h1>
+    <p>Free, instant calculators and everyday utilities built for Scotland and the UK. Check HMRC tax, convert live currencies, and compare household bills in seconds.</p>
+  </header>
+
+  <div class="container">
+    <a href="index.html" class="back-link">&larr; All Calculators</a>
+    <div class="card">
+      <h2>UK Rent vs. Buy Calculator</h2>
+      <p class="subtitle">Compare net wealth, unrecoverable costs, and investment growth between renting and buying across different timeframes.</p>
+
+      <div class="grid">
+        <div class="field">
+          <label for="region">Nation (for LBTT / Stamp Duty)</label>
+          <select id="region">
+            <option value="scotland" selected>Scotland (LBTT)</option>
+            <option value="england">England &amp; N. Ireland (SDLT)</option>
+            <option value="wales">Wales (LTT)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="horizon">Primary Timeframe (Years)</label>
+          <select id="horizon">
+            <option value="2">2 Years</option>
+            <option value="3">3 Years</option>
+            <option value="5" selected>5 Years</option>
+            <option value="7">7 Years</option>
+            <option value="10">10 Years</option>
+            <option value="15">15 Years</option>
+            <option value="25">25 Years</option>
+          </select>
+        </div>
+      </div>
+
+      <h3>Buying Costs</h3>
+      <div class="grid-3">
+        <div class="field">
+          <label for="homePrice">Property Price (&pound;)</label>
+          <input type="number" id="homePrice" value="250000" min="10000" step="5000" />
+        </div>
+        <div class="field">
+          <label for="depositPct">Deposit (%)</label>
+          <input type="number" id="depositPct" value="10" min="0" max="100" step="1" />
+        </div>
+        <div class="field">
+          <label for="buyerStatus">Buyer Status</label>
+          <select id="buyerStatus">
+            <option value="ftb" selected>First-Time Buyer</option>
+            <option value="standard">Moving Home</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="mortgageRate">Mortgage Rate (%)</label>
+          <input type="number" id="mortgageRate" value="4.5" min="0" max="20" step="0.1" />
+        </div>
+        <div class="field">
+          <label for="mortgageTerm">Mortgage Term (Years)</label>
+          <input type="number" id="mortgageTerm" value="25" min="5" max="40" step="1" />
+        </div>
+        <div class="field">
+          <label for="homeGrowth">Property Growth (%/yr)</label>
+          <input type="number" id="homeGrowth" value="3.0" min="-10" max="15" step="0.2" />
+        </div>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="maintPct">Maintenance &amp; Insurance (%/yr)</label>
+          <input type="number" id="maintPct" value="1.0" min="0" max="5" step="0.1" />
+        </div>
+        <div class="field">
+          <label for="buyingFees">Legal &amp; Survey Fees (&pound;)</label>
+          <input type="number" id="buyingFees" value="2200" min="0" step="100" />
+        </div>
+      </div>
+
+      <h3>Renting &amp; Investment Alternatives</h3>
+      <div class="grid-3">
+        <div class="field">
+          <label for="monthlyRent">Monthly Rent (&pound;)</label>
+          <input type="number" id="monthlyRent" value="1100" min="0" step="25" />
+        </div>
+        <div class="field">
+          <label for="rentGrowth">Annual Rent Increase (%)</label>
+          <input type="number" id="rentGrowth" value="3.5" min="0" max="15" step="0.2" />
+        </div>
+        <div class="field">
+          <label for="investReturn">ISA / Investment Return (%/yr)</label>
+          <input type="number" id="investReturn" value="5.5" min="0" max="15" step="0.2" />
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div class="verdict" id="verdictTitle">Buying leaves you &pound;14,820 better off after 5 years</div>
+        <p class="verdict-sub" id="verdictDetail"></p>
+        <div class="stats-row">
+          <div>
+            <div class="stat-label">Net Wealth if Buying</div>
+            <div class="stat-val" id="buyWealth">&pound;0</div>
+          </div>
+          <div>
+            <div class="stat-label">Net Wealth if Renting</div>
+            <div class="stat-val" id="rentWealth">&pound;0</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Comparison Across Time Periods</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Time Period</th>
+            <th class="num">Buy Net Wealth</th>
+            <th class="num">Rent Net Wealth</th>
+            <th class="num">Difference</th>
+            <th class="num">Better Option</th>
+          </tr>
+        </thead>
+        <tbody id="comparisonBody"></tbody>
+      </table>
+
+      <p class="note" id="calcNote"></p>
+    </div>
+  </div>
+
+  <footer>
+    mymultitool.co.uk &mdash; Free online utilities for Scotland and the UK. Always verify official tax and mortgage figures before making financial decisions.
+  </footer>
+
+  <script src="rent-vs-buy.js"></script>
+</body>
+</html>
