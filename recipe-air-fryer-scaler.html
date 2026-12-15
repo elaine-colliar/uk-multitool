@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK Recipe Scaler &amp; Oven to Air Fryer Converter — mymultitool.co.uk</title>
+  <meta name="description" content="Free UK Recipe Scaler and Oven to Air Fryer Time &amp; Temperature Converter. Scale ingredient lists by portion size and convert conventional or fan oven recipes for your air fryer." />
+  <link rel="canonical" href="https://mymultitool.co.uk" />
+  <meta property="og:title" content="UK Recipe Scaler &amp; Oven to Air Fryer Converter — mymultitool.co.uk" />
+  <meta property="og:description" content="Scale UK recipe ingredients by servings and convert oven temperatures and cooking times to air fryer settings." />
+  <meta property="og:type" content="website" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you convert conventional oven time and temperature to an air fryer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "As a general UK rule, reduce the conventional oven temperature by 20°C (or keep it the same as a fan oven setting) and reduce the cooking time by 20%. Always check food 3 to 5 minutes before the end and shake the basket halfway through."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you need to preheat an air fryer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most modern basket air fryers reach full temperature in 2 to 3 minutes, so preheating is usually unnecessary unless you are baking cakes, scones, or searing steak. If your recipe was written for a preheated oven, check your food 2 minutes earlier."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you scale baking recipes without ruining the texture?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Scale flour, sugar, butter, and liquids by exact weight in grams rather than volume. When doubling a cake or traybake, keep raising agents (baking powder or bicarbonate of soda) at 1.5x to 1.75x rather than a full 2x, and use a larger tin rather than a deeper layer."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --primary:#1d4ed8; --accent:#eff6ff; --green:#15803d; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; margin:0; }
+    header { background:#0f172a; color:#fff; text-align:center; padding:2.25rem 1rem; }
+    header h1 { margin:0 0 0.5rem; font-size:1.75rem; }
+    header p { margin:0 auto; max-width:600px; color:#cbd5e1; font-size:0.95rem; }
+    .container { max-width:800px; margin:1.5rem auto; padding:0 1rem; }
+    .back-link { display:inline-block; margin-bottom:1rem; color:var(--primary); text-decoration:none; font-weight:600; font-size:0.95rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.25rem; }
+    .card h2 { font-size:1.35rem; margin:0 0 0.35rem; }
+    .card h3 { font-size:1.05rem; margin:1.25rem 0 0.6rem; color:var(--text); }
+    .subtitle { color:var(--muted); margin:0 0 1.25rem; font-size:0.95rem; }
+    .tabs { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.25rem; border-bottom:1px solid var(--border); padding-bottom:0.75rem; }
+    .tab-btn { padding:0.55rem 0.9rem; border:1px solid var(--border); background:#f1f5f9; color:var(--text); border-radius:8px; font-weight:600; font-size:0.9rem; cursor:pointer; }
+    .tab-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+    @media (max-width:650px) { .grid, .grid-3 { grid-template-columns:1fr; } }
+    .field { margin-bottom:0.85rem; }
+    label { display:block; font-weight:600; font-size:0.88rem; margin-bottom:0.3rem; }
+    input[type="number"], select, textarea { width:100%; padding:0.65rem 0.75rem; font-size:0.95rem; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font-family:inherit; }
+    textarea { min-height:135px; resize:vertical; line-height:1.55; }
+    .preset-row { display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:1rem; }
+    .chip { padding:0.35rem 0.7rem; font-size:0.82rem; font-weight:600; border:1px solid #cbd5e1; background:#f8fafc; color:var(--text); border-radius:999px; cursor:pointer; }
+    .chip:hover { border-color:var(--primary); color:var(--primary); }
+    .result-box { background:var(--accent); border:1px solid #bfdbfe; border-radius:10px; padding:1.15rem; margin:1rem 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+    .result-main { font-size:1.65rem; font-weight:800; color:var(--primary); }
+    .result-sub { font-size:0.9rem; color:var(--muted); }
+    .scaled-list { list-style:none; padding:0; margin:0.5rem 0 0; border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+    .scaled-list li { padding:0.6rem 0.85rem; border-bottom:1px solid var(--border); font-size:0.95rem; display:flex; justify-content:space-between; gap:1rem; }
+    .scaled-list li:last-child { border-bottom:none; }
+    .scaled-qty { font-weight:700; color:var(--primary); }
+    table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:0.5rem; }
+    th, td { text-align:left; padding:0.55rem 0.45rem; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-weight:600; font-size:0.78rem; text-transform:uppercase; }
+    td.num, th.num { text-align:right; }
+    .guide-card p { color:var(--muted); font-size:0.92rem; margin:0 0 0.85rem; }
+    details { border-bottom:1px solid var(--border); padding:0.85rem 0; }
+    details:last-of-type { border-bottom:none; padding-bottom:0; }
+    summary { font-weight:600; font-size:0.95rem; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; font-size:1.2rem; color:var(--primary); font-weight:700; margin-left:0.75rem; }
+    details[open] summary::after { content:"\2212"; }
+    details p { margin:0.65rem 0 0; color:var(--muted); font-size:0.9rem; }
+    footer { text-align:center; font-size:0.8rem; color:var(--muted); padding:1.5rem 1rem 2.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>mymultitool.co.uk</h1>
+    <p>Free, instant calculators and everyday utilities built for Scotland and the UK. Check HMRC tax, convert live currencies, and compare household bills in seconds.</p>
+  </header>
+
+  <div class="container">
+    <a href="index.html" class="back-link">&larr; All Calculators</a>
+
+    <div class="card">
+      <h2>Recipe Scaler &amp; Oven to Air Fryer Converter</h2>
+      <p class="subtitle">Convert conventional or fan oven recipes into air fryer settings, or scale any ingredient list for more or fewer servings.</p>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="airfryer">Oven &rarr; Air Fryer</button>
+        <button type="button" class="tab-btn" data-tab="scaler">Recipe Ingredient Scaler</button>
+      </div>
+
+      <div id="tab-airfryer" class="panel active">
+        <div class="preset-row">
+          <button type="button" class="chip" data-oven="200" data-type="conv" data-mins="25">Oven Chips (200&deg;C / 25m)</button>
+          <button type="button" class="chip" data-oven="200" data-type="conv" data-mins="30">Chicken Breast (200&deg;C / 30m)</button>
+          <button type="button" class="chip" data-oven="220" data-type="conv" data-mins="40">Roast Potatoes (220&deg;C / 40m)</button>
+          <button type="button" class="chip" data-oven="200" data-type="conv" data-mins="18">Salmon Fillets (200&deg;C / 18m)</button>
+          <button type="button" class="chip" data-oven="200" data-type="conv" data-mins="20">Sausages (200&deg;C / 20m)</button>
+          <button type="button" class="chip" data-oven="180" data-type="conv" data-mins="25">Sponge / Brownies (180&deg;C / 25m)</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="ovenType">Recipe Oven Type</label>
+            <select id="ovenType">
+              <option value="conv" selected>Conventional Oven (&deg;C)</option>
+              <option value="fan">Fan Assisted Oven (&deg;C Fan)</option>
+              <option value="fahr">Fahrenheit (&deg;F)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ovenTemp">Oven Temperature</label>
+            <input type="number" id="ovenTemp" value="200" min="50" max="550" step="5" />
+          </div>
+          <div class="field">
+            <label for="ovenMins">Oven Time (Minutes)</label>
+            <input type="number" id="ovenMins" value="25" min="1" max="300" step="1" />
+          </div>
+        </div>
+
+        <div class="result-box">
+          <div>
+            <div class="result-sub">Recommended Air Fryer Setting</div>
+            <div class="result-main" id="afResult">180&deg;C for 20 mins</div>
+          </div>
+          <div class="result-sub" id="afTip">Shake basket at 10 mins &bull; Check at 17 mins</div>
+        </div>
+
+        <h3>Popular UK Air Fryer Cheat Sheet</h3>
+        <table>
+          <tr><th>Food Item</th><th class="num">Temp (&deg;C)</th><th class="num">Time</th><th>Action</th></tr>
+          <tr><td>Frozen Chips / Wedges</td><td class="num">190&deg;C</td><td class="num">15&ndash;18 mins</td><td>Shake twice</td></tr>
+          <tr><td>Fresh Roast Potatoes</td><td class="num">195&deg;C</td><td class="num">22&ndash;25 mins</td><td>Shake every 8 mins</td></tr>
+          <tr><td>Chicken Breasts (boneless)</td><td class="num">180&deg;C</td><td class="num">16&ndash;20 mins</td><td>Flip halfway</td></tr>
+          <tr><td>Pork Sausages (thick)</td><td class="num">180&deg;C</td><td class="num">12&ndash;15 mins</td><td>Turn halfway</td></tr>
+          <tr><td>Salmon Fillets</td><td class="num">180&deg;C</td><td class="num">10&ndash;12 mins</td><td>Skin-side down</td></tr>
+          <tr><td>Bacon Rashers</td><td class="num">190&deg;C</td><td class="num">6&ndash;9 mins</td><td>Single layer</td></tr>
+        </table>
+      </div>
+
+      <div id="tab-scaler" class="panel">
+        <div class="preset-row">
+          <button type="button" class="chip scale-mult" data-mult="0.5">Half (0.5&times;)</button>
+          <button type="button" class="chip scale-mult" data-mult="1">Original (1&times;)</button>
+          <button type="button" class="chip scale-mult" data-mult="1.5">1.5&times;</button>
+          <button type="button" class="chip scale-mult" data-mult="2">Double (2&times;)</button>
+          <button type="button" class="chip scale-mult" data-mult="3">Triple (3&times;)</button>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="origServings">Original Recipe Servings</label>
+            <input type="number" id="origServings" value="4" min="1" step="1" />
+          </div>
+          <div class="field">
+            <label for="targetServings">Desired Servings</label>
+            <input type="number" id="targetServings" value="6" min="1" step="1" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ingredientInput">Paste Ingredients (one per line)</label>
+          <textarea id="ingredientInput">250g plain flour
+1/2 tsp fine sea salt
+2 large free-range eggs
+300ml semi-skimmed milk
+1.5 tbsp melted butter
+1/4 tsp baking powder</textarea>
+        </div>
+
+        <div class="result-box">
+          <div>
+            <div class="result-sub">Scale Multiplier</div>
+            <div class="result-main" id="scaleBadge">1.5&times; (4 &rarr; 6 servings)</div>
+          </div>
+          <div class="result-sub">Fractions automatically rounded to kitchen measures</div>
+        </div>
+
+        <h3>Scaled Ingredient List</h3>
+        <ul class="scaled-list" id="scaledOutput"></ul>
+      </div>
+    </div>
+    <div class="card guide-card">
+      <h2>How to Convert Oven Recipes for an Air Fryer</h2>
+      <p>Air fryers circulate superheated air in a compact basket, cooking food faster and crisper than a full-size electric or gas oven. Follow the <strong>20 / 20 rule</strong> when adapting any British packet or recipe:</p>
+      <p><strong>1. Drop the temperature by 20&deg;C:</strong> If a recipe says 200&deg;C conventional, set your air fryer to <strong>180&deg;C</strong>. If the recipe already specifies a <strong>Fan oven</strong> temperature, keep the temperature the same (or drop by 5&ndash;10&deg;C for delicate bakes).</p>
+      <p><strong>2. Cut the cooking time by 20%:</strong> Multiply the oven minutes by <strong>0.8</strong> (so 25 minutes becomes 20 minutes). Always check food 3 minutes early the first time you adapt a recipe.</p>
+    </div>
+
+    <div class="card guide-card">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>How do you convert conventional oven time and temperature to an air fryer?</summary>
+        <p>Reduce the conventional oven temperature by <strong>20&deg;C</strong> (or use the same temperature as a fan oven) and reduce the cooking time by <strong>20%</strong>. Shake the basket or flip food halfway through for even browning.</p>
+      </details>
+      <details>
+        <summary>Do you need to preheat a UK air fryer?</summary>
+        <p>Most basket air fryers heat up in under 3 minutes, so preheating is rarely needed for chips, chicken, or vegetables. Only preheat for 2&ndash;3 minutes when baking cakes, Yorkshire puddings, or searing steaks.</p>
+      </details>
+      <details>
+        <summary>Can I double or halve a baking recipe safely?</summary>
+        <p>Yes, provided you weigh ingredients in grams. When doubling a cake or sponge, use <strong>1.5&times; to 1.75&times;</strong> the raising agent (baking powder or bicarbonate of soda) rather than a full 2&times;, and split the batter across two tins rather than one deep tin so the centre bakes evenly.</p>
+      </details>
+    </div>
+  </div>
+
+  <footer>
+    mymultitool.co.uk &mdash; Free online utilities for Scotland and the UK. Always check meat internal temperatures and food safety guidance when cooking.
+  </footer>
+
+  <script src="recipe-air-fryer.js"></script>
+</body>
+</html>
