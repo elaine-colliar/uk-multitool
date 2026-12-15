@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK Kitchen Measurement &amp; Baking Converter (g, oz, ml, Cups &amp; Gas Mark) — mymultitool.co.uk</title>
+  <meta name="description" content="Free UK kitchen and baking measurement converter. Instantly convert grams to ounces, ml to UK pints, US cups to grams by ingredient, and UK Gas Mark to °C Fan and °F." />
+  <link rel="canonical" href="https://mymultitool.co.uk" />
+  <meta property="og:title" content="UK Kitchen Measurement &amp; Baking Converter — mymultitool.co.uk" />
+  <meta property="og:description" content="Convert metric, UK imperial, US cups to grams, and oven Gas Marks in seconds." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many ml are in a UK pint vs a US pint?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "One UK imperial pint is 568 ml (20 UK fluid ounces), whereas one US liquid pint is 473 ml (16 US fluid ounces). Using US pint measurements for a British recipe will leave you short by nearly 100 ml per pint."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many grams is 1 US cup of flour or sugar in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1 US cup (236.6 ml) equals 125g of plain or self-raising flour, 200g of caster or granulated sugar, 120g of icing sugar, 227g of butter, and 90g of rolled porridge oats."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is Gas Mark 4 in Celsius and Fan Oven?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Gas Mark 4 equals 180°C in a conventional electric oven, 160°C in a fan-assisted oven, and 350°F. Reduce conventional oven temperatures by 20°C when using a fan oven."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are UK tablespoons and teaspoons different from US spoons?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Modern UK metric measuring spoons hold 15 ml for 1 tablespoon and 5 ml for 1 teaspoon. US measuring spoons are virtually identical at 14.79 ml and 4.93 ml."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --primary:#1d4ed8; --accent:#eff6ff; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; margin:0; }
+    header { background:#0f172a; color:#fff; text-align:center; padding:2.25rem 1rem; }
+    header h1 { margin:0 0 0.5rem; font-size:1.75rem; }
+    header p { margin:0 auto; max-width:600px; color:#cbd5e1; font-size:0.95rem; }
+    .container { max-width:800px; margin:1.5rem auto; padding:0 1rem; }
+    .back-link { display:inline-block; margin-bottom:1rem; color:var(--primary); text-decoration:none; font-weight:600; font-size:0.95rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.25rem; }
+    .card h2 { font-size:1.35rem; margin:0 0 0.35rem; }
+    .card h3 { font-size:1.05rem; margin:1.25rem 0 0.6rem; color:var(--text); }
+    .subtitle { color:var(--muted); margin:0 0 1.25rem; font-size:0.95rem; }
+    .tabs { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.25rem; border-bottom:1px solid var(--border); padding-bottom:0.75rem; }
+    .tab-btn { padding:0.55rem 0.9rem; border:1px solid var(--border); background:#f1f5f9; color:var(--text); border-radius:8px; font-weight:600; font-size:0.9rem; cursor:pointer; }
+    .tab-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+    @media (max-width:650px) { .grid, .grid-3 { grid-template-columns:1fr; } }
+    .field { margin-bottom:0.85rem; }
+    label { display:block; font-weight:600; font-size:0.88rem; margin-bottom:0.3rem; }
+    input[type="number"], select { width:100%; padding:0.65rem 0.75rem; font-size:1rem; border:1px solid #cbd5e1; border-radius:8px; background:#fff; }
+    .result-box { background:var(--accent); border:1px solid #bfdbfe; border-radius:10px; padding:1.15rem; margin:1rem 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+    .result-main { font-size:1.65rem; font-weight:800; color:var(--primary); }
+    .result-sub { font-size:0.9rem; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-top:0.5rem; }
+    th, td { text-align:left; padding:0.55rem 0.45rem; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-weight:600; font-size:0.78rem; text-transform:uppercase; }
+    td.num, th.num { text-align:right; }
+    .guide-card p { color:var(--muted); font-size:0.92rem; margin:0 0 0.85rem; }
+    details { border-bottom:1px solid var(--border); padding:0.85rem 0; }
+    details:last-of-type { border-bottom:none; padding-bottom:0; }
+    summary { font-weight:600; font-size:0.95rem; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; font-size:1.2rem; color:var(--primary); font-weight:700; margin-left:0.75rem; }
+    details[open] summary::after { content:"\2212"; }
+    details p { margin:0.65rem 0 0; color:var(--muted); font-size:0.9rem; }
+    footer { text-align:center; font-size:0.8rem; color:var(--muted); padding:1.5rem 1rem 2.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>mymultitool.co.uk</h1>
+    <p>Free, instant calculators and everyday utilities built for Scotland and the UK. Check HMRC tax, convert live currencies, and compare household bills in seconds.</p>
+  </header>
+  <div class="container">
+    <a href="index.html" class="back-link">&larr; All Calculators</a>
+    <div class="card">
+      <h2>UK Kitchen Measurement &amp; Baking Converter</h2>
+      <p class="subtitle">Convert between metric (g, ml), UK imperial (oz, lb, UK pints), US cups by ingredient, and UK oven Gas Marks.</p>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="units">Weight &amp; Volume</button>
+        <button type="button" class="tab-btn" data-tab="baking">Cups to Grams (Baking)</button>
+        <button type="button" class="tab-btn" data-tab="oven">Oven &amp; Gas Mark</button>
+      </div>
+      <div id="tab-units" class="panel active">
+        <div class="grid-3">
+          <div class="field">
+            <label for="unitCategory">Measurement Type</label>
+            <select id="unitCategory">
+              <option value="weight" selected>Weight (g, oz, lb)</option>
+              <option value="volume">Liquid Volume (ml, UK/US fl oz, Cups, Pints)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="unitAmount">Amount</label>
+            <input type="number" id="unitAmount" value="250" min="0" step="any" />
+          </div>
+          <div class="field">
+            <label for="unitFrom">From Unit</label>
+            <select id="unitFrom"></select>
+          </div>
+        </div>
+        <div class="result-box">
+          <div>
+            <div class="result-sub" id="unitPrimaryLabel">Equivalent in Ounces</div>
+            <div class="result-main" id="unitPrimaryVal">8.82 oz</div>
+          </div>
+          <div class="result-sub" id="unitSecondaryVal">0 lb 8.8 oz</div>
+        </div>
+        <h3>All Equivalent Measures</h3>
+        <table>
+          <tr><th>Unit</th><th>System</th><th class="num">Converted Amount</th></tr>
+          <tbody id="unitTableBody"></tbody>
+        </table>
+      </div>
+      <div id="tab-baking" class="panel">
+        <div class="grid-3">
+          <div class="field">
+            <label for="bakeIngredient">Baking Ingredient</label>
+            <select id="bakeIngredient"></select>
+          </div>
+          <div class="field">
+            <label for="bakeAmount">Amount</label>
+            <input type="number" id="bakeAmount" value="1" min="0" step="0.25" />
+          </div>
+          <div class="field">
+            <label for="bakeUnit">Measure</label>
+            <select id="bakeUnit">
+              <option value="us_cup" selected>US Cup (236.6 ml)</option>
+              <option value="metric_cup">Metric Cup (250 ml)</option>
+              <option value="tbsp">Tablespoon (15 ml)</option>
+              <option value="tsp">Teaspoon (5 ml)</option>
+              <option value="grams">Grams (g)</option>
+              <option value="oz">Ounces (oz)</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box">
+          <div>
+            <div class="result-sub">Weight in Grams</div>
+            <div class="result-main" id="bakeGrams">125 g</div>
+          </div>
+          <div class="result-sub" id="bakeAlt">4.41 oz &bull; 1.00 US cup &bull; 15.8 tbsp</div>
+        </div>
+        <h3>Quick Cup Reference for This Ingredient</h3>
+        <table>
+          <tr><th>US Cup Measure</th><th class="num">Grams (g)</th><th class="num">Ounces (oz)</th></tr>
+          <tbody id="bakeTableBody"></tbody>
+        </table>
+      </div>
+      <div id="tab-oven" class="panel">
+        <div class="grid">
+          <div class="field">
+            <label for="ovenInputType">Convert From</label>
+                       <select id="ovenInputType">
+              <option value="c_conv" selected>Celsius &mdash; Conventional (&deg;C)</option>
+              <option value="c_fan">Celsius &mdash; Fan Assisted (&deg;C Fan)</option>
+              <option value="f">Fahrenheit (&deg;F)</option>
+              <option value="gas">UK Gas Mark</option>
+            </select>
+          </div>
+          <div class="field" id="ovenNumWrapper">
+            <label for="ovenTempVal">Temperature</label>
+            <input type="number" id="ovenTempVal" value="180" step="5" />
+          </div>
+          <div class="field" id="ovenGasWrapper" style="display:none;">
+            <label for="ovenGasSelect">UK Gas Mark</label>
+            <select id="ovenGasSelect">
+              <option value="110">Gas Mark 1/4 (110&deg;C)</option>
+              <option value="120">Gas Mark 1/2 (120&deg;C)</option>
+              <option value="140">Gas Mark 1 (140&deg;C)</option>
+              <option value="150">Gas Mark 2 (150&deg;C)</option>
+              <option value="170">Gas Mark 3 (170&deg;C)</option>
+              <option value="180" selected>Gas Mark 4 (180&deg;C)</option>
+              <option value="190">Gas Mark 5 (190&deg;C)</option>
+              <option value="200">Gas Mark 6 (200&deg;C)</option>
+              <option value="220">Gas Mark 7 (220&deg;C)</option>
+              <option value="230">Gas Mark 8 (230&deg;C)</option>
+              <option value="240">Gas Mark 9 (240&deg;C)</option>
+              <option value="260">Gas Mark 10 (260&deg;C)</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box">
+          <div>
+            <div class="result-sub">UK Fan Oven Setting</div>
+            <div class="result-main" id="ovenFanOut">160&deg;C Fan</div>
+          </div>
+          <div class="result-sub" id="ovenOtherOut">180&deg;C Conventional &bull; 356&deg;F &bull; Gas Mark 4</div>
+        </div>
+        <h3>UK Oven Temperature &amp; Gas Mark Chart</h3>
+        <table>
+          <tr><th>Gas Mark</th><th class="num">Conventional (&deg;C)</th><th class="num">Fan Oven (&deg;C)</th><th class="num">Fahrenheit (&deg;F)</th><th>Heat Level</th></tr>
+          <tbody id="ovenChartBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card guide-card">
+      <h2>UK vs. US Kitchen Measurements: Key Differences</h2>
+      <p>British recipes typically weigh dry ingredients in <strong>grams (g)</strong> or <strong>ounces (oz)</strong> and measure liquids in <strong>millilitres (ml)</strong> or <strong>UK pints</strong>. American recipes rely heavily on volume cups and US fluid ounces, which differ slightly from UK imperial sizes.</p>
+      <table>
+        <tr><th>Measurement</th><th class="num">Metric</th><th class="num">UK Imperial</th><th class="num">US Customary</th></tr>
+        <tr><td>1 Teaspoon (tsp)</td><td class="num">5 ml</td><td class="num">5 ml (modern)</td><td class="num">4.93 ml</td></tr>
+        <tr><td>1 Tablespoon (tbsp)</td><td class="num">15 ml</td><td class="num">15 ml (modern)</td><td class="num">14.79 ml</td></tr>
+        <tr><td>1 Fluid Ounce (fl oz)</td><td class="num">&mdash;</td><td class="num">28.41 ml</td><td class="num">29.57 ml</td></tr>
+        <tr><td>1 Cup</td><td class="num">250 ml</td><td class="num">284 ml (rare)</td><td class="num">236.6 ml</td></tr>
+        <tr><td>1 Pint</td><td class="num">&mdash;</td><td class="num">568 ml (20 fl oz)</td><td class="num">473 ml (16 fl oz)</td></tr>
+      </table>
+    </div>
+
+    <div class="card guide-card">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>How many ml are in a UK pint vs. a US pint?</summary>
+        <p>One <strong>UK imperial pint is 568 ml</strong> (20 UK fluid ounces), whereas one <strong>US liquid pint is 473 ml</strong> (16 US fluid ounces). If you are cooking a British recipe using a US measuring jug, you will need roughly 20% more liquid per pint.</p>
+      </details>
+      <details>
+        <summary>How many grams is 1 US cup of flour, sugar, or butter?</summary>
+        <p>Because cups measure volume rather than weight, every ingredient weighs differently: 1 US cup (236.6 ml) equals <strong>125g of plain or self-raising flour</strong>, <strong>200g of caster or granulated sugar</strong>, <strong>120g of icing sugar</strong>, <strong>227g of butter</strong>, and <strong>90g of rolled oats</strong>.</p>
+      </details>
+      <details>
+        <summary>How do I convert conventional oven temperatures to a UK fan oven?</summary>
+        <p>As a standard UK baking rule, <strong>subtract 20&deg;C</strong> from a conventional oven temperature when using a fan-assisted oven (for example, 180&deg;C conventional / Gas Mark 4 becomes <strong>160&deg;C Fan</strong>).</p>
+      </details>
+      <details>
+        <summary>Are UK tablespoons the same size as US tablespoons?</summary>
+        <p>Yes for modern measuring spoons: a standard UK metric tablespoon is <strong>15 ml</strong> and a US tablespoon is <strong>14.79 ml</strong>, so you can use them interchangeably. Note that Australian tablespoons are larger at <strong>20 ml</strong>.</p>
+      </details>
+    </div>
+  </div>
+
+  <footer>
+    mymultitool.co.uk &mdash; Free online utilities for Scotland and the UK. Always double-check oven and baking measurements for specialist recipes.
+  </footer>
+  <script>
+    const WEIGHT_UNITS = [
+      { id: 'g', name: 'Grams (g)', sys: 'Metric', toBase: 1 },
+      { id: 'kg', name: 'Kilograms (kg)', sys: 'Metric', toBase: 1000 },
+      { id: 'oz', name: 'Ounces (oz)', sys: 'UK / US Imperial', toBase: 28.34952 },
+      { id: 'lb', name: 'Pounds (lb)', sys: 'UK / US Imperial', toBase: 453.59237 }
+    ];
+
+    const VOLUME_UNITS = [
+      { id: 'ml', name: 'Millilitres (ml)', sys: 'Metric', toBase: 1 },
+      { id: 'l', name: 'Litres (L)', sys: 'Metric', toBase: 1000 },
+      { id: 'tsp', name: 'Teaspoons (5 ml)', sys: 'Metric / UK', toBase: 5 },
+      { id: 'tbsp', name: 'Tablespoons (15 ml)', sys: 'Metric / UK', toBase: 15 },
+      { id: 'uk_floz', name: 'UK Fluid Ounces (fl oz)', sys: 'UK Imperial', toBase: 28.41306 },
+      { id: 'uk_pt', name: 'UK Pints (568 ml)', sys: 'UK Imperial', toBase: 568.26125 },
+      { id: 'us_cup', name: 'US Cups (236.6 ml)', sys: 'US Recipe', toBase: 236.588 },
+      { id: 'us_floz', name: 'US Fluid Ounces (fl oz)', sys: 'US Recipe', toBase: 29.5735 },
+      { id: 'us_pt', name: 'US Pints (473 ml)', sys: 'US Recipe', toBase: 473.176 }
+    ];
+
+    const INGREDIENTS = [
+      { name: 'Plain / Self-Raising Flour', gPerUsCup: 125 },
+      { name: 'Strong White Bread Flour', gPerUsCup: 130 },
+      { name: 'Wholemeal Flour', gPerUsCup: 120 },
+      { name: 'Cornflour (Cornstarch)', gPerUsCup: 120 },
+      { name: 'Caster / Granulated Sugar', gPerUsCup: 200 },
+      { name: 'Icing Sugar (Confectioners)', gPerUsCup: 120 },
+      { name: 'Soft Light / Dark Brown Sugar (packed)', gPerUsCup: 215 },
+      { name: 'Butter / Margarine', gPerUsCup: 227 },
+      { name: 'Milk / Water', gPerUsCup: 237 },
+      { name: 'Double Cream', gPerUsCup: 235 },
+      { name: 'Vegetable / Olive Oil', gPerUsCup: 218 },
+      { name: 'Honey / Golden Syrup / Treacle', gPerUsCup: 340 },
+      { name: 'Rolled Porridge Oats', gPerUsCup: 90 },
+      { name: 'Ground Almonds', gPerUsCup: 105 },
+      { name: 'Cocoa Powder', gPerUsCup: 85 },
+      { name: 'Desiccated Coconut', gPerUsCup: 80 },
+      { name: 'Raisins / Sultanas / Dried Fruit', gPerUsCup: 150 },
+      { name: 'Uncooked White Rice', gPerUsCup: 185 }
+    ];
+
+    const OVEN_CHART = [
+      { gas: '1/4', c: 110, fan: 90, f: 225, desc: 'Very Slow' },
+      { gas: '1/2', c: 120, fan: 100, f: 250, desc: 'Very Slow' },
+      { gas: '1', c: 140, fan: 120, f: 275, desc: 'Slow' },
+      { gas: '2', c: 150, fan: 130, f: 300, desc: 'Slow' },
+      { gas: '3', c: 170, fan: 150, f: 325, desc: 'Warm / Moderate' },
+      { gas: '4', c: 180, fan: 160, f: 350, desc: 'Moderate' },
+      { gas: '5', c: 190, fan: 170, f: 375, desc: 'Moderate / Hot' },
+      { gas: '6', c: 200, fan: 180, f: 400, desc: 'Moderately Hot' },
+      { gas: '7', c: 220, fan: 200, f: 425, desc: 'Hot' },
+      { gas: '8', c: 230, fan: 210, f: 450, desc: 'Very Hot' },
+      { gas: '9', c: 240, fan: 220, f: 475, desc: 'Very Hot' },
+      { gas: '10', c: 260, fan: 240, f: 500, desc: 'Extremely Hot' }
+    ];
+
+    function fmtNum(n) {
+      if (n === 0) return '0';
+      if (n >= 100) return n.toFixed(1).replace(/\.0$/, '');
+      if (n >= 1) return n.toFixed(2).replace(/\.?0+$/, '');
+      return n.toFixed(3).replace(/\.?0+$/, '');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    function populateUnitDropdown() {
+      const cat = document.getElementById('unitCategory').value;
+      const list = cat === 'weight' ? WEIGHT_UNITS : VOLUME_UNITS;
+      const sel = document.getElementById('unitFrom');
+      sel.innerHTML = '';
+      list.forEach(function(u) {
+        const opt = document.createElement('option');
+        opt.value = u.id;
+        opt.textContent = u.name;
+        sel.appendChild(opt);
+      });
+      updateUnitConverter();
+    }
+
+    function updateUnitConverter() {
+      const cat = document.getElementById('unitCategory').value;
+      const list = cat === 'weight' ? WEIGHT_UNITS : VOLUME_UNITS;
+      const amt = Math.max(0, Number(document.getElementById('unitAmount').value) || 0);
+      const fromId = document.getElementById('unitFrom').value;
+      const fromUnit = list.find(u => u.id === fromId) || list.at(0);
+      const baseVal = amt * fromUnit.toBase;
+
+      if (cat === 'weight') {
+        const totalOz = baseVal / 28.34952;
+        const lbs = Math.floor(totalOz / 16);
+        const remOz = totalOz - (lbs * 16);
+        if (fromId === 'g' || fromId === 'kg') {
+          document.getElementById('unitPrimaryLabel').textContent = 'Imperial Ounces';
+          document.getElementById('unitPrimaryVal').textContent = fmtNum(totalOz) + ' oz';
+          document.getElementById('unitSecondaryVal').textContent = lbs + ' lb ' + fmtNum(remOz) + ' oz';
+        } else {
+          document.getElementById('unitPrimaryLabel').textContent = 'Metric Grams';
+          document.getElementById('unitPrimaryVal').textContent = fmtNum(baseVal) + ' g';
+          document.getElementById('unitSecondaryVal').textContent = fmtNum(baseVal / 1000) + ' kg';
+        }
+      } else {
+        if (fromId === 'ml' || fromId === 'l') {
+          document.getElementById('unitPrimaryLabel').textContent = 'UK Fluid Ounces & US Cups';
+          document.getElementById('unitPrimaryVal').textContent = fmtNum(baseVal / 28.41306) + ' UK fl oz';
+          document.getElementById('unitSecondaryVal').textContent = fmtNum(baseVal / 236.588) + ' US cups \u2022 ' + fmtNum(baseVal / 568.26125) + ' UK pints';
+        } else {
+          document.getElementById('unitPrimaryLabel').textContent = 'Metric Millilitres';
+          document.getElementById('unitPrimaryVal').textContent = fmtNum(baseVal) + ' ml';
+          document.getElementById('unitSecondaryVal').textContent = fmtNum(baseVal / 1000) + ' litres';
+        }
+      }
+
+      const tbody = document.getElementById('unitTableBody');
+      tbody.innerHTML = '';
+      list.forEach(function(u) {
+        const tr = document.createElement('tr');
+        if (u.id === fromId) tr.style.background = '#f8fafc';
+        const td1 = document.createElement('td'); td1.textContent = u.name;
+        const td2 = document.createElement('td'); td2.textContent = u.sys;
+        const td3 = document.createElement('td'); td3.className = 'num';
+        const b = document.createElement('strong'); b.textContent = fmtNum(baseVal / u.toBase);
+        td3.appendChild(b);
+        tr.append(td1, td2, td3);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function initBaking() {
+      const sel = document.getElementById('bakeIngredient');
+      INGREDIENTS.forEach(function(ing, idx) {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = ing.name;
+        sel.appendChild(opt);
+      });
+      updateBaking();
+    }
+
+    function updateBaking() {
+      const idx = Number(document.getElementById('bakeIngredient').value) || 0;
+      const ing = INGREDIENTS.at(idx) || INGREDIENTS.at(0);
+      const amt = Math.max(0, Number(document.getElementById('bakeAmount').value) || 0);
+      const unit = document.getElementById('bakeUnit').value;
+
+      const gPerMl = ing.gPerUsCup / 236.588;
+      let grams = 0;
+      if (unit === 'us_cup') grams = amt * ing.gPerUsCup;
+      else if (unit === 'metric_cup') grams = amt * (250 * gPerMl);
+      else if (unit === 'tbsp') grams = amt * (15 * gPerMl);
+      else if (unit === 'tsp') grams = amt * (5 * gPerMl);
+      else if (unit === 'grams') grams = amt;
+      else if (unit === 'oz') grams = amt * 28.34952;
+
+      const oz = grams / 28.34952;
+      const usCups = grams / ing.gPerUsCup;
+      const tbsp = grams / (15 * gPerMl);
+
+      document.getElementById('bakeGrams').textContent = Math.round(grams) + ' g';
+      document.getElementById('bakeAlt').textContent = fmtNum(oz) + ' oz \u2022 ' + fmtNum(usCups) + ' US cups \u2022 ' + fmtNum(tbsp) + ' tbsp';
+
+      const fractions = [
+        { label: '1/4 US Cup', mult: 0.25 },
+        { label: '1/3 US Cup', mult: 1 / 3 },
+        { label: '1/2 US Cup', mult: 0.5 },
+        { label: '2/3 US Cup', mult: 2 / 3 },
+        { label: '3/4 US Cup', mult: 0.75 },
+        { label: '1 US Cup', mult: 1 },
+        { label: '2 US Cups', mult: 2 }
+      ];
+
+      const tbody = document.getElementById('bakeTableBody');
+      tbody.innerHTML = '';
+      fractions.forEach(function(f) {
+        const g = ing.gPerUsCup * f.mult;
+        const tr = document.createElement('tr');
+        const td1 = document.createElement('td'); td1.textContent = f.label;
+        const td2 = document.createElement('td'); td2.className = 'num'; td2.textContent = Math.round(g) + ' g';
+        const td3 = document.createElement('td'); td3.className = 'num'; td3.textContent = fmtNum(g / 28.34952) + ' oz';
+        tr.append(td1, td2, td3);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function initOven() {
+      const tbody = document.getElementById('ovenChartBody');
+      OVEN_CHART.forEach(function(row) {
+        const tr = document.createElement('tr');
+        const td1 = document.createElement('td'); td1.textContent = 'Gas Mark ' + row.gas;
+        const td2 = document.createElement('td'); td2.className = 'num'; td2.textContent = row.c + '\u00B0C';
+        const td3 = document.createElement('td'); td3.className = 'num'; td3.textContent = row.fan + '\u00B0C';
+        const td4 = document.createElement('td'); td4.className = 'num'; td4.textContent = row.f + '\u00B0F';
+        const td5 = document.createElement('td'); td5.textContent = row.desc;
+        tr.append(td1, td2, td3, td4, td5);
+        tbody.appendChild(tr);
+      });
+      updateOven();
+    }
+
+    function updateOven() {
+      const mode = document.getElementById('ovenInputType').value;
+      document.getElementById('ovenNumWrapper').style.display = mode === 'gas' ? 'none' : 'block';
+      document.getElementById('ovenGasWrapper').style.display = mode === 'gas' ? 'block' : 'none';
+
+      let cConv = 180;
+      if (mode === 'gas') {
+        cConv = Number(document.getElementById('ovenGasSelect').value) || 180;
+      } else {
+        const val = Number(document.getElementById('ovenTempVal').value) || 0;
+        if (mode === 'c_conv') cConv = val;
+        else if (mode === 'c_fan') cConv = val + 20;
+        else if (mode === 'f') cConv = (val - 32) * (5 / 9);
+      }
+
+      const cFan = Math.round(cConv - 20);
+      const fVal = Math.round((cConv * 9 / 5) + 32);
+      const cRounded = Math.round(cConv);
+
+      let closest = OVEN_CHART.at(0);
+      let minDiff = Math.abs(cConv - closest.c);
+      OVEN_CHART.forEach(function(row) {
+        const d = Math.abs(cConv - row.c);
+        if (d < minDiff) { minDiff = d; closest = row; }
+      });
+
+      document.getElementById('ovenFanOut').textContent = cFan + '\u00B0C Fan';
+      document.getElementById('ovenOtherOut').textContent =
+        cRounded + '\u00B0C Conventional \u2022 ' + fVal + '\u00B0F \u2022 Approx. Gas Mark ' + closest.gas;
+    }
+
+    document.getElementById('unitCategory').addEventListener('change', populateUnitDropdown);
+    document.getElementById('unitAmount').addEventListener('input', updateUnitConverter);
+    document.getElementById('unitFrom').addEventListener('change', updateUnitConverter);
+
+    ['bakeIngredient', 'bakeAmount', 'bakeUnit'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', updateBaking);
+      document.getElementById(id).addEventListener('change', updateBaking);
+    });
+
+    ['ovenInputType', 'ovenTempVal', 'ovenGasSelect'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', updateOven);
+      document.getElementById(id).addEventListener('change', updateOven);
+    });
+
+    populateUnitDropdown();
+    initBaking();
+    initOven();
+  </script>
+</body>
+</html>
+
