@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UK Child Benefit Calculator (2026/27) — mymultitool.co.uk</title>
-  <meta name="description" content="Calculate your 2026/27 UK Child Benefit entitlement and see how much High Income Child Benefit Charge (HICBC) applies if you or your partner earn over £60,000." />
+  <title>UK Child Benefit &amp; Scottish Child Payment Calculator (2026/27) — mymultitool.co.uk</title>
+  <meta name="description" content="Calculate your 2026/27 UK Child Benefit entitlement, High Income Child Benefit Charge over £60,000, and £28.20/week Scottish Child Payment eligibility." />
   <link rel="canonical" href="https://mymultitool.co.uk" />
-  <meta property="og:title" content="UK Child Benefit &amp; High Income Tax Charge Calculator (2026/27)" />
-  <meta property="og:description" content="Work out your 2026/27 weekly and annual Child Benefit payments, HICBC clawback between £60,000 and £80,000, and how pension contributions reduce the charge." />
+  <meta property="og:title" content="UK Child Benefit &amp; Scottish Child Payment Calculator (2026/27)" />
+  <meta property="og:description" content="Work out your 2026/27 weekly and annual Child Benefit payments, HICBC clawback between £60,000 and £80,000, and Scottish Child Payment top-ups." />
   <meta property="og:type" content="website" />
 
   <script type="application/ld+json">
@@ -25,18 +25,18 @@
       },
       {
         "@type": "Question",
-        "name": "How does the High Income Child Benefit Charge work in 2026/27?",
+        "name": "How much is Scottish Child Payment in 2026/27 and who qualifies?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "If you or your partner has an individual Adjusted Net Income over £60,000, you pay back 1% of your Child Benefit for every £200 earned above £60,000. Once either partner's income reaches £80,000, 100% of the benefit is clawed back."
+          "text": "In 2026/27, Scottish Child Payment is £28.20 per week (£112.80 every 4 weeks) for every eligible child under 16, with no cap on family size. You qualify if you live in Scotland and receive Universal Credit, Pension Credit, Income Support, income-based JSA, income-related ESA, Child Tax Credit, or Working Tax Credit."
         }
       },
       {
         "@type": "Question",
-        "name": "Should I still claim Child Benefit if I earn over £80,000?",
+        "name": "How does the High Income Child Benefit Charge work in 2026/27?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Even if you opt out of receiving the cash payments to avoid paying the tax charge, submitting a claim protects the non-working or lower-earning parent's National Insurance credits toward their State Pension and ensures your child automatically receives their National Insurance number at age 16."
+          "text": "If you or your partner has an individual Adjusted Net Income over £60,000, you pay back 1% of your UK Child Benefit for every £200 earned above £60,000. Once either partner's income reaches £80,000, 100% of UK Child Benefit is clawed back."
         }
       }
     ]
@@ -61,10 +61,14 @@
     label { display:block; font-weight:600; font-size:0.88rem; margin-bottom:0.3rem; }
     input[type="number"], select { width:100%; padding:0.6rem 0.75rem; font-size:0.95rem; border:1px solid #cbd5e1; border-radius:8px; background:#fff; }
     .hint { font-size:0.8rem; color:var(--muted); margin-top:0.25rem; }
-    .summary-box { background:var(--accent); border:1px solid #bfdbfe; border-radius:10px; padding:1.25rem; margin:1.25rem 0 0.5rem; }
+    .hidden { display:none; }
+    .summary-box { background:var(--accent); border:1px solid #bfdbfe; border-radius:10px; padding:1.25rem; margin:1.25rem 0 0.75rem; }
+    .scp-box { background:var(--green-bg); border:1px solid #bbf7d0; border-radius:10px; padding:1.25rem; margin:0.75rem 0; }
+    .scp-title { font-size:1.1rem; font-weight:800; color:var(--green); margin-bottom:0.3rem; }
     .verdict { font-size:1.25rem; font-weight:800; color:var(--primary); margin-bottom:0.35rem; }
     .verdict-sub { font-size:0.92rem; color:var(--text); margin:0; }
     .stats-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem; padding-top:1rem; border-top:1px solid #bfdbfe; }
+    .scp-box .stats-row { border-top-color:#bbf7d0; }
     .stat-label { font-size:0.82rem; color:var(--muted); font-weight:600; text-transform:uppercase; }
     .stat-val { font-size:1.3rem; font-weight:700; color:var(--text); }
     .note { font-size:0.84rem; color:var(--muted); margin-top:0.75rem; }
@@ -89,8 +93,8 @@
     <a href="index.html" class="back-link">&larr; All Calculators</a>
 
     <div class="card">
-      <h2>UK Child Benefit Calculator (2026/27)</h2>
-      <p class="subtitle">Work out your weekly, 4-weekly, and annual Child Benefit entitlement and see how the High Income Child Benefit Charge affects you.</p>
+      <h2>UK Child Benefit &amp; Scottish Child Payment Calculator</h2>
+      <p class="subtitle">Work out your 2026/27 UK Child Benefit, High Income Tax Charge, and extra Scottish Child Payment support.</p>
 
       <div class="grid">
         <div class="field">
@@ -106,6 +110,14 @@
         </div>
 
         <div class="field">
+          <label for="cb-nation">Where Do You Live?</label>
+          <select id="cb-nation" onchange="toggleScotlandFields(); calcChildBenefit();">
+            <option value="scotland" selected>Scotland</option>
+            <option value="ruk">England, Wales or Northern Ireland</option>
+          </select>
+        </div>
+
+        <div class="field">
           <label for="cb-income">Highest Earner's Annual Income (£)</label>
           <input type="number" id="cb-income" value="55000" min="0" step="500" oninput="calcChildBenefit()">
           <div class="hint">Individual income (not combined household income).</div>
@@ -114,21 +126,38 @@
         <div class="field">
           <label for="cb-pension">Annual Pension Contributions (£)</label>
           <input type="number" id="cb-pension" value="0" min="0" step="250" oninput="calcChildBenefit()">
-          <div class="hint">Gross pension or Gift Aid donations reduce Adjusted Net Income.</div>
-        </div>
-
-        <div class="field">
-          <label for="cb-year">Tax Year</label>
-          <select id="cb-year" onchange="calcChildBenefit()">
-            <option value="2026" selected>2026/27 (£27.05 / £17.90)</option>
-            <option value="2027">2027/28 Provisional (£28.00 / £18.55)</option>
-          </select>
+          <div class="hint">Gross pension or Gift Aid reduces Adjusted Net Income.</div>
         </div>
       </div>
 
+      <!-- Scotland-Only Fields -->
+      <div id="scotland-fields" class="grid" style="margin-top:0.25rem; padding-top:0.75rem; border-top:1px solid var(--border);">
+        <div class="field">
+          <label for="scp-benefit">Do You Get Universal Credit or a Qualifying Benefit?</label>
+          <select id="scp-benefit" onchange="calcChildBenefit()">
+            <option value="no" selected>No</option>
+            <option value="yes">Yes (Universal Credit, Tax Credits, Pension Credit, etc.)</option>
+          </select>
+          <div class="hint">Required for Scottish Child Payment (£28.20/week per child under 16).</div>
+        </div>
+
+        <div class="field">
+          <label for="scp-under16">How Many of Your Children Are Under 16?</label>
+          <select id="scp-under16" onchange="calcChildBenefit()">
+            <option value="0">0 children under 16</option>
+            <option value="1">1 child under 16</option>
+            <option value="2" selected>2 children under 16</option>
+            <option value="3">3 children under 16</option>
+            <option value="4">4 children under 16</option>
+            <option value="5">5 children under 16</option>
+            <option value="6">6 children under 16</option>
+          </select>
+        </div>
+      </div>
+      <!-- UK Child Benefit Summary Box -->
       <div class="summary-box">
-        <div class="verdict" id="res-net-annual">£2,337.40 net Child Benefit per year</div>
-        <p class="verdict-sub" id="res-verdict-sub">Adjusted Net Income is £55,000 — no High Income Child Benefit Charge applies.</p>
+        <div class="verdict" id="res-net-annual">£2,337.40 net UK Child Benefit per year</div>
+        <p class="verdict-sub" id="res-verdict-sub">Adjusted Net Income is £55,000 — you keep 100% of your UK Child Benefit.</p>
 
         <div class="stats-row">
           <div>
@@ -149,8 +178,26 @@
           </div>
         </div>
       </div>
-      <p class="note" id="res-tip">Tip: Child Benefit is normally paid every 4 weeks on a Monday or Tuesday.</p>
+
+      <!-- Scottish Child Payment Result Box (Shown when Scotland is selected) -->
+      <div id="scp-result-box" class="scp-box">
+        <div class="scp-title" id="scp-headline">Scottish Child Payment: Not Currently Eligible</div>
+        <p class="verdict-sub" id="scp-desc">To get £28.20/week per child under 16 from Social Security Scotland, someone in your household must receive Universal Credit or another qualifying benefit.</p>
+        <div id="scp-stats" class="stats-row hidden">
+          <div>
+            <div class="stat-label">SCP Weekly / 4-Weekly</div>
+            <div class="stat-val" id="res-scp-periodic">£0.00 / £0.00</div>
+          </div>
+          <div>
+            <div class="stat-label">Combined Annual Support</div>
+            <div class="stat-val" id="res-combined-annual">£0.00</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="note" id="res-tip">Tip: UK Child Benefit is normally paid every 4 weeks on a Monday or Tuesday.</p>
     </div>
+
     <!-- FAQ Accordion Card -->
     <div class="card guide-card">
       <h2>Frequently Asked Questions</h2>
@@ -159,41 +206,54 @@
         <p>For the 2026/27 tax year, UK Child Benefit is £27.05 per week (£1,406.60 a year) for your eldest or only child, and £17.90 per week (£930.80 a year) for each additional child.</p>
       </details>
       <details>
+        <summary>Who qualifies for Scottish Child Payment in 2026/27?</summary>
+        <p>If you live in Scotland and receive Universal Credit, Pension Credit, Income Support, income-based Jobseeker's Allowance, income-related Employment and Support Allowance, Child Tax Credit, or Working Tax Credit, you can claim £28.20 per week (£112.80 every 4 weeks) for every eligible child under 16—with no cap on the number of children.</p>
+      </details>
+      <details>
+        <summary>Does Scottish Child Payment affect UK Child Benefit or Universal Credit?</summary>
+        <p>No. Scottish Child Payment is paid separately by Social Security Scotland every 4 weeks and does not reduce your UK Child Benefit, Universal Credit, or any other UK or Scottish benefits.</p>
+      </details>
+      <details>
         <summary>How does the High Income Child Benefit Charge work in 2026/27?</summary>
-        <p>If you or your partner has an individual Adjusted Net Income over £60,000, you pay back 1% of your Child Benefit for every £200 earned above £60,000. Once either partner's income reaches £80,000, 100% of the benefit is clawed back.</p>
-      </details>
-      <details>
-        <summary>Can pension contributions reduce my Child Benefit tax charge?</summary>
-        <p>Yes. HMRC bases the £60,000 threshold on your Adjusted Net Income, which deducts gross pension contributions and Gift Aid donations. Contributing to a pension can bring your Adjusted Net Income back under £60,000 so you keep your full Child Benefit.</p>
-      </details>
-      <details>
-        <summary>Should I still claim Child Benefit if I earn over £80,000?</summary>
-        <p>Yes. Even if you tick the box to opt out of receiving cash payments (so you don't have to pay the tax charge via Self Assessment or PAYE), registering protects the stay-at-home or lower-earning parent's National Insurance credits toward their State Pension and automatically issues your child's NI number at age 16.</p>
+        <p>If you or your partner has an individual Adjusted Net Income over £60,000, you pay back 1% of your UK Child Benefit for every £200 earned above £60,000. Once either partner's income reaches £80,000, 100% of UK Child Benefit is clawed back.</p>
       </details>
     </div>
   </div>
 
   <footer>
-    &copy; 2026 mymultitool.co.uk &bull; Figures use 2026/27 HMRC rates and are for guidance only.
+    &copy; 2026 mymultitool.co.uk &bull; Figures use 2026/27 HMRC and Social Security Scotland rates and are for guidance only.
   </footer>
 
   <script>
     const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const gbpWhole = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
 
-    const RATES = {
-      '2026': { first: 27.05, extra: 17.90 },
-      '2027': { first: 28.00, extra: 18.55 }
-    };
+    const UK_FIRST = 27.05;
+    const UK_EXTRA = 17.90;
+    const SCP_WEEKLY = 28.20;
+
+    function toggleScotlandFields() {
+      const isScotland = document.getElementById('cb-nation').value === 'scotland';
+      document.getElementById('scotland-fields').classList.toggle('hidden', !isScotland);
+      document.getElementById('scp-result-box').classList.toggle('hidden', !isScotland);
+    }
 
     function calcChildBenefit() {
       const children = parseInt(document.getElementById('cb-children').value, 10) || 1;
+      const isScotland = document.getElementById('cb-nation').value === 'scotland';
       const income = parseFloat(document.getElementById('cb-income').value) || 0;
       const pension = parseFloat(document.getElementById('cb-pension').value) || 0;
-      const year = document.getElementById('cb-year').value;
 
-      const rate = RATES[year];
-      const weekly = rate.first + Math.max(0, children - 1) * rate.extra;
+      // Keep under-16 dropdown capped at total children
+      const under16Select = document.getElementById('scp-under16');
+      if (parseInt(under16Select.value, 10) > children) {
+        under16Select.value = children.toString();
+      }
+      const under16 = Math.min(children, parseInt(under16Select.value, 10) || 0);
+      const hasQualifyingBenefit = document.getElementById('scp-benefit').value === 'yes';
+
+      // UK Child Benefit calculation
+      const weekly = UK_FIRST + Math.max(0, children - 1) * UK_EXTRA;
       const fourWeekly = weekly * 4;
       const grossAnnual = weekly * 52;
 
@@ -204,7 +264,6 @@
         if (adjustedIncome >= 80000) {
           clawbackPct = 100;
         } else {
-          // HMRC rounds down to nearest whole percentage (1% per full £200 over £60,000)
           clawbackPct = Math.floor((adjustedIncome - 60000) / 200);
         }
       }
@@ -213,7 +272,7 @@
       const netAnnual = grossAnnual - taxCharge;
       const netMonthly = netAnnual / 12;
 
-      document.getElementById('res-net-annual').textContent = `${gbp.format(netAnnual)} net Child Benefit per year`;
+      document.getElementById('res-net-annual').textContent = `${gbp.format(netAnnual)} net UK Child Benefit per year`;
       document.getElementById('res-periodic').textContent = `${gbp.format(weekly)} / ${gbp.format(fourWeekly)}`;
       document.getElementById('res-gross').textContent = gbp.format(grossAnnual);
       document.getElementById('res-charge').textContent = `${gbp.format(taxCharge)} (${clawbackPct}%)`;
@@ -223,17 +282,46 @@
       const tipEl = document.getElementById('res-tip');
 
       if (clawbackPct === 0) {
-        verdictSub.textContent = `Adjusted Net Income is ${gbpWhole.format(adjustedIncome)} — you keep 100% of your Child Benefit with no tax charge.`;
-        tipEl.textContent = 'Tip: Child Benefit is normally paid every 4 weeks on a Monday or Tuesday.';
+        verdictSub.textContent = `Adjusted Net Income is ${gbpWhole.format(adjustedIncome)} — you keep 100% of your UK Child Benefit with no tax charge.`;
+        tipEl.textContent = 'Tip: UK Child Benefit is normally paid every 4 weeks on a Monday or Tuesday.';
       } else if (clawbackPct < 100) {
         verdictSub.textContent = `Adjusted Net Income of ${gbpWhole.format(adjustedIncome)} exceeds £60,000, so ${clawbackPct}% (${gbp.format(taxCharge)}) is repaid via Self Assessment or PAYE.`;
         tipEl.textContent = `Tip: Contributing ${gbpWhole.format(adjustedIncome - 60000)} more to your pension would eliminate this tax charge completely.`;
       } else {
-        verdictSub.textContent = `Adjusted Net Income of ${gbpWhole.format(adjustedIncome)} is £80,000 or more, so 100% of the payment is clawed back.`;
+        verdictSub.textContent = `Adjusted Net Income of ${gbpWhole.format(adjustedIncome)} is £80,000 or more, so 100% of UK Child Benefit is clawed back.`;
         tipEl.textContent = 'Tip: Still register for Child Benefit and tick the box to opt out of payments so you keep your State Pension NI credits.';
+      }
+
+      // Scottish Child Payment calculation
+      if (isScotland) {
+        const scpHeadline = document.getElementById('scp-headline');
+        const scpDesc = document.getElementById('scp-desc');
+        const scpStats = document.getElementById('scp-stats');
+
+        if (hasQualifyingBenefit && under16 > 0) {
+          const scpWeeklyTotal = under16 * SCP_WEEKLY;
+          const scpFourWeekly = scpWeeklyTotal * 4;
+          const scpAnnual = scpWeeklyTotal * 52;
+          const combinedAnnual = netAnnual + scpAnnual;
+
+          scpHeadline.textContent = `Scottish Child Payment: +${gbp.format(scpAnnual)} per year`;
+          scpDesc.textContent = `Eligible for ${under16} child${under16 !== 1 ? 'ren' : ''} under 16 at £28.20/week each, paid separately every 4 weeks by Social Security Scotland.`;
+          scpStats.classList.remove('hidden');
+          document.getElementById('res-scp-periodic').textContent = `${gbp.format(scpWeeklyTotal)} / ${gbp.format(scpFourWeekly)}`;
+          document.getElementById('res-combined-annual').textContent = gbp.format(combinedAnnual);
+        } else if (hasQualifyingBenefit && under16 === 0) {
+          scpHeadline.textContent = 'Scottish Child Payment: £0.00 (Children Must Be Under 16)';
+          scpDesc.textContent = 'Scottish Child Payment stops once a child turns 16, though UK Child Benefit can continue up to age 20 if they stay in approved education or training.';
+          scpStats.classList.add('hidden');
+        } else {
+          scpHeadline.textContent = 'Scottish Child Payment: Not Currently Eligible';
+          scpDesc.textContent = 'To get £28.20/week per child under 16 from Social Security Scotland, someone in your household must receive Universal Credit, Pension Credit, or another qualifying benefit.';
+          scpStats.classList.add('hidden');
+        }
       }
     }
 
+    toggleScotlandFields();
     calcChildBenefit();
   </script>
 </body>
