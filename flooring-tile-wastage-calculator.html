@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK Flooring &amp; Tile Wastage Calculator — mymultitool.co.uk</title>
+  <meta name="description" content="Calculate how many square metres, tiles, boxes, or laminate/LVT packs you need for your floor or wall, including 10% to 15% cutting wastage." />
+  <link rel="canonical" href="https://mymultitool.co.uk" />
+  <meta property="og:title" content="UK Flooring &amp; Tile Wastage Calculator — Boxes, Packs &amp; m²" />
+  <meta property="og:description" content="Work out exact tile counts, boxes, or laminate/LVT flooring packs in square metres with 10%–15% wastage allowance." />
+  <meta property="og:type" content="website" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much wastage should I allow for tiles or flooring in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Allow 10% extra wastage for standard straight-lay tiles, laminate, or LVT planks in a square or rectangular room. Increase this to 15% if you are laying tiles diagonally, using herringbone patterns, or working around alcoves, bay windows, and pipework."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I calculate how many boxes of tiles or flooring packs I need?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply your room length by width in metres to get the base area in square metres, add 10% to 15% for cuts and breakage, then divide by the m² coverage printed on the box or pack and round up to the nearest whole pack."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I keep spare tiles or planks after fitting?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Keeping 2 to 4 spare tiles or planks from the same batch ensures an exact colour and glaze match if one ever cracks or gets damaged years later."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --primary:#1d4ed8; --accent:#eff6ff; --green:#15803d; --green-bg:#f0fdf4; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; margin:0; }
+    header { background:#0f172a; color:#fff; text-align:center; padding:2.25rem 1rem; }
+    header h1 { margin:0 0 0.5rem; font-size:1.75rem; }
+    header p { margin:0 auto; max-width:600px; color:#cbd5e1; font-size:0.95rem; }
+    .container { max-width:800px; margin:1.5rem auto; padding:0 1rem; }
+    .back-link { display:inline-block; margin-bottom:1rem; color:var(--primary); text-decoration:none; font-weight:600; font-size:0.95rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.25rem; }
+    .card h2 { font-size:1.4rem; margin:0 0 0.35rem; }
+    .subtitle { color:var(--muted); margin:0 0 1.25rem; font-size:0.95rem; }
+    .tabs { display:flex; gap:0.5rem; margin-bottom:1.25rem; border-bottom:1px solid var(--border); padding-bottom:0.75rem; }
+    .tab-btn { padding:0.55rem 1rem; font-size:0.9rem; font-weight:600; border:1px solid var(--border); border-radius:8px; background:#fff; color:var(--muted); cursor:pointer; }
+    .tab-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .hidden { display:none; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+    @media (max-width:650px) { .grid, .grid-3 { grid-template-columns:1fr; } }
+    .field { margin-bottom:0.75rem; }
+    label { display:block; font-weight:600; font-size:0.88rem; margin-bottom:0.3rem; }
+    input[type="number"], select { width:100%; padding:0.6rem 0.75rem; font-size:0.95rem; border:1px solid #cbd5e1; border-radius:8px; background:#fff; }
+    .hint { font-size:0.8rem; color:var(--muted); margin-top:0.25rem; }
+    .summary-box { background:var(--accent); border:1px solid #bfdbfe; border-radius:10px; padding:1.25rem; margin:1.25rem 0 0.5rem; }
+    .verdict { font-size:1.25rem; font-weight:800; color:var(--primary); margin-bottom:0.35rem; }
+    .verdict-sub { font-size:0.92rem; color:var(--text); margin:0; }
+    .stats-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem; padding-top:1rem; border-top:1px solid #bfdbfe; }
+    .stat-label { font-size:0.82rem; color:var(--muted); font-weight:600; text-transform:uppercase; }
+    .stat-val { font-size:1.3rem; font-weight:700; color:var(--text); }
+    .note { font-size:0.84rem; color:var(--muted); margin-top:0.75rem; }
+    footer { text-align:center; font-size:0.8rem; color:var(--muted); padding:1.5rem 1rem 2.5rem; }
+    .guide-card h2 { font-size:1.25rem; margin:0 0 0.75rem; }
+    details { border-bottom:1px solid var(--border); padding:0.85rem 0; }
+    details:last-of-type { border-bottom:none; padding-bottom:0; }
+    summary { font-weight:600; font-size:0.95rem; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; font-size:1.2rem; color:var(--primary); font-weight:700; margin-left:0.75rem; }
+    details[open] summary::after { content:"\2212"; }
+    details p { margin:0.65rem 0 0; color:var(--muted); font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>mymultitool.co.uk</h1>
+    <p>Free, instant calculators and everyday utilities built for Scotland and the UK.</p>
+  </header>
+
+  <div class="container">
+    <a href="index.html" class="back-link">&larr; All Calculators</a>
+
+    <div class="card">
+      <h2>Flooring &amp; Tile Wastage Calculator</h2>
+      <p class="subtitle">Work out exact square metres, tile quantities, and boxes or packs needed with cutting wastage included.</p>
+
+      <div class="tabs">
+        <button id="tab-tiles" class="tab-btn active" onclick="switchMode('tiles')">Wall &amp; Floor Tiles</button>
+        <button id="tab-flooring" class="tab-btn" onclick="switchMode('flooring')">Laminate, LVT &amp; Wood Packs</button>
+      </div>
+
+      <!-- Shared Room Dimensions -->
+      <div class="grid-3">
+        <div class="field">
+          <label for="fl-length">Area Length (m)</label>
+          <input type="number" id="fl-length" value="4.2" min="0.1" step="0.1" oninput="calculateFlooring()">
+        </div>
+        <div class="field">
+          <label for="fl-width">Area Width (m)</label>
+          <input type="number" id="fl-width" value="3.4" min="0.1" step="0.1" oninput="calculateFlooring()">
+        </div>
+        <div class="field">
+          <label for="fl-wastage">Cutting Wastage</label>
+          <select id="fl-wastage" onchange="calculateFlooring()">
+            <option value="1.05">5% (Minimal cuts)</option>
+            <option value="1.10" selected>10% (Standard straight lay)</option>
+            <option value="1.15">15% (Diagonal / Herringbone / Alcoves)</option>
+            <option value="1.20">20% (Complex layout / Large tiles)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- MODE 1: TILES -->
+      <div id="panel-tiles">
+        <div class="grid-3">
+          <div class="field">
+            <label for="tl-len">Tile Length (cm)</label>
+            <input type="number" id="tl-len" value="60" min="1" step="0.5" oninput="calculateFlooring()">
+          </div>
+          <div class="field">
+            <label for="tl-wid">Tile Width (cm)</label>
+            <input type="number" id="tl-wid" value="30" min="1" step="0.5" oninput="calculateFlooring()">
+          </div>
+          <div class="field">
+            <label for="tl-per-box">Tiles per Box</label>
+            <input type="number" id="tl-per-box" value="6" min="1" step="1" oninput="calculateFlooring()">
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE 2: LAMINATE / LVT / WOOD PACKS -->
+      <div id="panel-flooring" class="hidden">
+        <div class="grid">
+          <div class="field">
+            <label for="pk-coverage">Pack Coverage (m&sup2; per pack)</label>
+            <input type="number" id="pk-coverage" value="2.13" min="0.1" step="0.01" oninput="calculateFlooring()">
+            <div class="hint">Printed on the product page or packaging (typically 1.8m&sup2; to 2.4m&sup2;).</div>
+          </div>
+          <div class="field">
+            <label for="pk-price">Price per Pack (£, optional)</label>
+            <input type="number" id="pk-price" placeholder="e.g. 34.99" min="0" step="0.01" oninput="calculateFlooring()">
+            <div class="hint">Leave blank if you only need pack quantities.</div>
+          </div>
+        </div>
+      </div>
+      <!-- Optional Tile Box Price (Shown in Tile mode) -->
+      <div id="tile-price-row" class="field" style="max-width:250px;">
+        <label for="tl-price">Price per Box (£, optional)</label>
+        <input type="number" id="tl-price" placeholder="e.g. 28.50" min="0" step="0.01" oninput="calculateFlooring()">
+      </div>
+
+      <div class="summary-box">
+        <div class="verdict" id="res-headline">15 boxes needed (88 tiles)</div>
+        <p class="verdict-sub" id="res-sub">Covers 15.71 m&sup2; including 10% wastage allowance.</p>
+
+        <div class="stats-row">
+          <div>
+            <div class="stat-label">Net Room Area</div>
+            <div class="stat-val" id="res-net-area">14.28 m&sup2;</div>
+          </div>
+          <div>
+            <div class="stat-label">Area With Wastage</div>
+            <div class="stat-val" id="res-total-area">15.71 m&sup2;</div>
+          </div>
+          <div>
+            <div class="stat-label" id="stat-3-label">Total Area Bought</div>
+            <div class="stat-val" id="res-bought-area">16.20 m&sup2;</div>
+          </div>
+          <div>
+            <div class="stat-label" id="stat-4-label">Estimated Material Cost</div>
+            <div class="stat-val" id="res-cost">—</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="note">Tip: Always round up to whole boxes/packs and keep 2–4 spare pieces in case of future repairs.</p>
+    </div>
+
+    <div class="card guide-card">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>How much wastage should I allow for tiles or flooring in the UK?</summary>
+        <p>Allow 10% extra wastage for standard straight-lay tiles, laminate, or LVT planks in a rectangular room. Increase this to 15% if you are laying tiles diagonally, fitting a herringbone pattern, or cutting around bay windows and alcoves.</p>
+      </details>
+      <details>
+        <summary>How do I calculate how many boxes of tiles or flooring packs I need?</summary>
+        <p>Multiply your room length by width in metres to find the base area, add 10% to 15% for cuts and breakage, then divide by the square metre coverage per box or pack and round up to the next whole pack.</p>
+      </details>
+      <details>
+        <summary>Should I keep spare tiles or planks after fitting?</summary>
+        <p>Yes. Keeping a few spare tiles or planks from the exact same production batch guarantees a colour and texture match if one ever cracks or gets damaged later.</p>
+      </details>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 mymultitool.co.uk &bull; Free UK home improvement and DIY calculators.
+  </footer>
+
+  <script>
+    let currentMode = 'tiles';
+    const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function switchMode(mode) {
+      currentMode = mode;
+      const isTiles = mode === 'tiles';
+      document.getElementById('panel-tiles').classList.toggle('hidden', !isTiles);
+      document.getElementById('tile-price-row').classList.toggle('hidden', !isTiles);
+      document.getElementById('panel-flooring').classList.toggle('hidden', isTiles);
+      document.getElementById('tab-tiles').classList.toggle('active', isTiles);
+      document.getElementById('tab-flooring').classList.toggle('active', !isTiles);
+      calculateFlooring();
+    }
+
+    function calculateFlooring() {
+      const L = parseFloat(document.getElementById('fl-length').value) || 0;
+      const W = parseFloat(document.getElementById('fl-width').value) || 0;
+      const wastageMult = parseFloat(document.getElementById('fl-wastage').value) || 1.1;
+      const wastagePct = Math.round((wastageMult - 1) * 100);
+
+      const netArea = L * W;
+      const areaWithWastage = netArea * wastageMult;
+
+      document.getElementById('res-net-area').textContent = `${netArea.toFixed(2)} m²`;
+      document.getElementById('res-total-area').textContent = `${areaWithWastage.toFixed(2)} m²`;
+
+      if (currentMode === 'tiles') {
+        const tileLenCm = parseFloat(document.getElementById('tl-len').value) || 1;
+        const tileWidCm = parseFloat(document.getElementById('tl-wid').value) || 1;
+        const perBox = parseInt(document.getElementById('tl-per-box').value, 10) || 1;
+        const boxPrice = parseFloat(document.getElementById('tl-price').value);
+
+        const singleTileSqm = (tileLenCm / 100) * (tileWidCm / 100);
+        const tilesNeeded = netArea > 0 ? Math.ceil(areaWithWastage / singleTileSqm) : 0;
+        const boxesNeeded = tilesNeeded > 0 ? Math.ceil(tilesNeeded / perBox) : 0;
+        const totalTilesBought = boxesNeeded * perBox;
+        const boughtArea = totalTilesBought * singleTileSqm;
+
+        document.getElementById('res-headline').textContent = `${boxesNeeded} box${boxesNeeded !== 1 ? 'es' : ''} needed (${tilesNeeded} tiles)`;
+        document.getElementById('res-sub').textContent = `Covers ${areaWithWastage.toFixed(2)} m² including ${wastagePct}% wastage (${totalTilesBought} tiles total across ${boxesNeeded} box${boxesNeeded !== 1 ? 'es' : ''}).`;
+        document.getElementById('res-bought-area').textContent = `${boughtArea.toFixed(2)} m²`;
+
+        if (!isNaN(boxPrice) && boxPrice > 0) {
+          document.getElementById('res-cost').textContent = gbp.format(boxesNeeded * boxPrice);
+        } else {
+          document.getElementById('res-cost').textContent = '—';
+        }
+      } else {
+        const packSqm = parseFloat(document.getElementById('pk-coverage').value) || 1;
+        const packPrice = parseFloat(document.getElementById('pk-price').value);
+
+        const packsNeeded = netArea > 0 ? Math.ceil(areaWithWastage / packSqm) : 0;
+        const boughtArea = packsNeeded * packSqm;
+
+        document.getElementById('res-headline').textContent = `${packsNeeded} pack${packsNeeded !== 1 ? 's' : ''} of flooring needed`;
+        document.getElementById('res-sub').textContent = `Covers ${areaWithWastage.toFixed(2)} m² including ${wastagePct}% cutting wastage (${boughtArea.toFixed(2)} m² total bought).`;
+        document.getElementById('res-bought-area').textContent = `${boughtArea.toFixed(2)} m²`;
+
+        if (!isNaN(packPrice) && packPrice > 0) {
+          document.getElementById('res-cost').textContent = gbp.format(packsNeeded * packPrice);
+        } else {
+          document.getElementById('res-cost').textContent = '—';
+        }
+      }
+    }
+
+    calculateFlooring();
+  </script>
+</body>
+</html>
+
