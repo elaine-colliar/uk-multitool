@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK Paint &amp; Wallpaper Calculator — mymultitool.co.uk</title>
+  <meta name="description" content="Calculate how many litres of paint (2.5L or 5L tins) or rolls of wallpaper (10m x 52cm) you need for your room in metres, deducting doors and windows." />
+  <link rel="canonical" href="https://mymultitool.co.uk" />
+  <meta property="og:title" content="UK Paint &amp; Wallpaper Calculator — Litres, Tins &amp; Rolls" />
+  <meta property="og:description" content="Enter your room dimensions in metres to calculate exact paint litres, 2.5L/5L tins, or standard UK wallpaper rolls with pattern repeat allowance." />
+  <meta property="og:type" content="website" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much area does 1 litre of paint cover in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most UK matt and silk wall emulsions cover 10 to 12 square metres per litre per coat. If you are painting over bare plaster or covering a dark colour, allow for a mist coat plus two full topcoats."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What size is a standard roll of UK wallpaper?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A standard UK wallpaper roll measures 10.05 metres long by 52 centimetres wide (roughly 5.2 square metres per roll). Always allow extra wastage if your wallpaper has a large pattern repeat."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I subtract doors and windows when calculating paint or wallpaper?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For paint, deducting standard doors (around 1.9m²) and windows (around 1.5m²) prevents over-buying. For wallpaper, decorators typically only deduct large openings so there is enough spare paper to match patterns around frames."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --primary:#1d4ed8; --accent:#eff6ff; --green:#15803d; --green-bg:#f0fdf4; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; margin:0; }
+    header { background:#0f172a; color:#fff; text-align:center; padding:2.25rem 1rem; }
+    header h1 { margin:0 0 0.5rem; font-size:1.75rem; }
+    header p { margin:0 auto; max-width:600px; color:#cbd5e1; font-size:0.95rem; }
+    .container { max-width:800px; margin:1.5rem auto; padding:0 1rem; }
+    .back-link { display:inline-block; margin-bottom:1rem; color:var(--primary); text-decoration:none; font-weight:600; font-size:0.95rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.25rem; }
+    .card h2 { font-size:1.4rem; margin:0 0 0.35rem; }
+    .subtitle { color:var(--muted); margin:0 0 1.25rem; font-size:0.95rem; }
+    .tabs { display:flex; gap:0.5rem; margin-bottom:1.25rem; border-bottom:1px solid var(--border); padding-bottom:0.75rem; }
+    .tab-btn { padding:0.55rem 1rem; font-size:0.9rem; font-weight:600; border:1px solid var(--border); border-radius:8px; background:#fff; color:var(--muted); cursor:pointer; }
+    .tab-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .hidden { display:none; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+    @media (max-width:650px) { .grid, .grid-3 { grid-template-columns:1fr; } }
+    .field { margin-bottom:0.75rem; }
+    label { display:block; font-weight:600; font-size:0.88rem; margin-bottom:0.3rem; }
+    input[type="number"], select { width:100%; padding:0.6rem 0.75rem; font-size:0.95rem; border:1px solid #cbd5e1; border-radius:8px; background:#fff; }
+    .summary-box { background:var(--accent); border:1px solid #bfdbfe; border-radius:10px; padding:1.25rem; margin:1.25rem 0 0.5rem; }
+    .verdict { font-size:1.25rem; font-weight:800; color:var(--primary); margin-bottom:0.35rem; }
+    .verdict-sub { font-size:0.92rem; color:var(--text); margin:0; }
+    .stats-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem; padding-top:1rem; border-top:1px solid #bfdbfe; }
+    .stat-label { font-size:0.82rem; color:var(--muted); font-weight:600; text-transform:uppercase; }
+    .stat-val { font-size:1.3rem; font-weight:700; color:var(--text); }
+    .note { font-size:0.84rem; color:var(--muted); margin-top:0.75rem; }
+    footer { text-align:center; font-size:0.8rem; color:var(--muted); padding:1.5rem 1rem 2.5rem; }
+    .guide-card h2 { font-size:1.25rem; margin:0 0 0.75rem; }
+    details { border-bottom:1px solid var(--border); padding:0.85rem 0; }
+    details:last-of-type { border-bottom:none; padding-bottom:0; }
+    summary { font-weight:600; font-size:0.95rem; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; font-size:1.2rem; color:var(--primary); font-weight:700; margin-left:0.75rem; }
+    details[open] summary::after { content:"\2212"; }
+    details p { margin:0.65rem 0 0; color:var(--muted); font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>mymultitool.co.uk</h1>
+    <p>Free, instant calculators and everyday utilities built for Scotland and the UK.</p>
+  </header>
+
+  <div class="container">
+    <a href="index.html" class="back-link">&larr; All Calculators</a>
+
+    <div class="card">
+      <h2>Paint &amp; Wallpaper Calculator</h2>
+      <p class="subtitle">Calculate litres of paint (2.5L and 5L tins) or standard UK wallpaper rolls needed for your walls and ceiling.</p>
+
+      <div class="tabs">
+        <button id="tab-paint" class="tab-btn active" onclick="switchMode('paint')">Wall &amp; Ceiling Paint</button>
+        <button id="tab-wallpaper" class="tab-btn" onclick="switchMode('wallpaper')">Wallpaper Rolls</button>
+      </div>
+
+      <!-- Shared Room Dimensions -->
+      <div class="grid-3">
+        <div class="field">
+          <label for="rm-length">Room Length (m)</label>
+          <input type="number" id="rm-length" value="4.5" min="0.5" step="0.1" oninput="calculateAll()">
+        </div>
+        <div class="field">
+          <label for="rm-width">Room Width (m)</label>
+          <input type="number" id="rm-width" value="3.5" min="0.5" step="0.1" oninput="calculateAll()">
+        </div>
+        <div class="field">
+          <label for="rm-height">Wall Height (m)</label>
+          <input type="number" id="rm-height" value="2.4" min="1" step="0.05" oninput="calculateAll()">
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label for="rm-doors">Standard Doors (1.9m&sup2; each)</label>
+          <input type="number" id="rm-doors" value="1" min="0" step="1" oninput="calculateAll()">
+        </div>
+        <div class="field">
+          <label for="rm-windows">Standard Windows (1.5m&sup2; each)</label>
+          <input type="number" id="rm-windows" value="1" min="0" step="1" oninput="calculateAll()">
+        </div>
+      </div>
+
+      <!-- PAINT OPTIONS -->
+      <div id="panel-paint">
+        <div class="grid-3">
+          <div class="field">
+            <label for="pt-coats">Number of Coats</label>
+            <select id="pt-coats" onchange="calculateAll()">
+              <option value="1">1 Coat (Refresh)</option>
+              <option value="2" selected>2 Coats (Standard)</option>
+              <option value="3">3 Coats (Over Dark/Bare)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pt-ceiling">Include Ceiling?</label>
+            <select id="pt-ceiling" onchange="calculateAll()">
+              <option value="no" selected>Walls Only</option>
+              <option value="yes">Include Ceiling</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pt-coverage">Coverage (m&sup2; per Litre)</label>
+            <input type="number" id="pt-coverage" value="11" min="5" max="20" step="0.5" oninput="calculateAll()">
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="verdict" id="res-paint-litres">6.4 Litres of paint required</div>
+          <p class="verdict-sub" id="res-paint-tins">Suggested buy: 1 &times; 5L tin + 1 &times; 2.5L tin (7.5L total)</p>
+          <div class="stats-row">
+            <div>
+              <div class="stat-label">Net Paintable Area</div>
+              <div class="stat-val" id="res-paint-area">35.0 m&sup2;</div>
+            </div>
+            <div>
+              <div class="stat-label">Total Coverage (All Coats)</div>
+              <div class="stat-val" id="res-paint-total-area">70.0 m&sup2;</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- WALLPAPER OPTIONS -->
+      <div id="panel-wallpaper" class="hidden">
+        <div class="grid">
+          <div class="field">
+            <label for="wp-roll-size">Roll Dimensions</label>
+            <select id="wp-roll-size" onchange="calculateAll()">
+              <option value="5.2" selected>Standard UK Roll (10.05m &times; 52cm)</option>
+              <option value="7.0">Wide Roll (10.05m &times; 70cm)</option>
+              <option value="10.6">Double Roll (10.05m &times; 106cm)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wp-pattern">Pattern Repeat Allowance</label>
+            <select id="wp-pattern" onchange="calculateAll()">
+              <option value="1.10" selected>Free Match / Plain (+10%)</option>
+              <option value="1.15">Small Pattern Repeat (+15%)</option>
+              <option value="1.25">Large Drop Pattern (+25%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="verdict" id="res-wp-rolls">8 rolls of wallpaper needed</div>
+          <p class="verdict-sub" id="res-wp-sub">Includes pattern-matching wastage and standard door/window allowance.</p>
+          <div class="stats-row">
+            <div>
+              <div class="stat-label">Net Wall Area</div>
+              <div class="stat-val" id="res-wp-area">35.0 m&sup2;</div>
+            </div>
+            <div>
+              <div class="stat-label">Area With Pattern Wastage</div>
+              <div class="stat-val" id="res-wp-wastage-area">38.5 m&sup2;</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="note">Tip: If papering a single feature wall, enter the feature wall's length and set Room Width to 0.</p>
+    </div>
+
+    <div class="card guide-card">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>How much area does 1 litre of paint cover in the UK?</summary>
+        <p>Most UK matt and silk wall emulsions cover 10 to 12 square metres per litre per coat. If you are painting over fresh plaster, apply a diluted mist coat first followed by two full coats.</p>
+      </details>
+      <details>
+        <summary>What size is a standard roll of UK wallpaper?</summary>
+        <p>A standard UK wallpaper roll measures 10.05 metres long by 52 centimetres wide (roughly 5.2 square metres). Always buy all rolls from the same batch number so the colour shading matches.</p>
+      </details>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 mymultitool.co.uk &bull; Free UK home improvement and DIY calculators.
+  </footer>
+
+  <script>
+    function switchMode(mode) {
+      const isPaint = mode === 'paint';
+      document.getElementById('panel-paint').classList.toggle('hidden', !isPaint);
+      document.getElementById('panel-wallpaper').classList.toggle('hidden', isPaint);
+      document.getElementById('tab-paint').classList.toggle('active', isPaint);
+      document.getElementById('tab-wallpaper').classList.toggle('active', !isPaint);
+    }
+
+    function suggestTins(litres) {
+      if (litres <= 1) return 'Suggested buy: 1 × 1L sample/small tin';
+      if (litres <= 2.5) return 'Suggested buy: 1 × 2.5L tin';
+      if (litres <= 5) return 'Suggested buy: 1 × 5L tin';
+      const fives = Math.floor(litres / 5);
+      const rem = litres - (fives * 5);
+      if (rem === 0) return `Suggested buy: ${fives} × 5L tin${fives > 1 ? 's' : ''}`;
+      if (rem <= 2.5) return `Suggested buy: ${fives} × 5L tin${fives > 1 ? 's' : ''} + 1 × 2.5L tin (${(fives * 5 + 2.5).toFixed(1)}L total)`;
+      return `Suggested buy: ${fives + 1} × 5L tins (${(fives + 1) * 5}L total)`;
+    }
+
+    function calculateAll() {
+      const L = parseFloat(document.getElementById('rm-length').value) || 0;
+      const W = parseFloat(document.getElementById('rm-width').value) || 0;
+      const H = parseFloat(document.getElementById('rm-height').value) || 0;
+      const doors = parseFloat(document.getElementById('rm-doors').value) || 0;
+      const windows = parseFloat(document.getElementById('rm-windows').value) || 0;
+
+      // Perimeter walls (if W is 0, treat as single feature wall of length L)
+      const grossWalls = W > 0 ? 2 * (L + W) * H : L * H;
+      const deductions = (doors * 1.9) + (windows * 1.5);
+      const netWalls = Math.max(0, grossWalls - deductions);
+
+      // Paint calculation
+      const coats = parseInt(document.getElementById('pt-coats').value, 10) || 2;
+      const includeCeiling = document.getElementById('pt-ceiling').value === 'yes';
+      const coverage = parseFloat(document.getElementById('pt-coverage').value) || 11;
+      const ceilingArea = includeCeiling ? (L * W) : 0;
+      const paintableArea = netWalls + ceilingArea;
+      const totalPaintArea = paintableArea * coats;
+      const litresNeeded = totalPaintArea / coverage;
+
+      document.getElementById('res-paint-litres').textContent = `${litresNeeded.toFixed(1)} Litres of paint required`;
+      document.getElementById('res-paint-tins').textContent = suggestTins(litresNeeded);
+      document.getElementById('res-paint-area').textContent = `${paintableArea.toFixed(1)} m²`;
+      document.getElementById('res-paint-total-area').textContent = `${totalPaintArea.toFixed(1)} m²`;
+
+      // Wallpaper calculation
+      const rollSqm = parseFloat(document.getElementById('wp-roll-size').value) || 5.2;
+      const patternMult = parseFloat(document.getElementById('wp-pattern').value) || 1.1;
+      const wpAreaWithWastage = netWalls * patternMult;
+      const rollsNeeded = Math.max(1, Math.ceil(wpAreaWithWastage / rollSqm));
+
+      document.getElementById('res-wp-rolls').textContent = `${rollsNeeded} roll${rollsNeeded !== 1 ? 's' : ''} of wallpaper needed`;
+      document.getElementById('res-wp-area').textContent = `${netWalls.toFixed(1)} m²`;
+      document.getElementById('res-wp-wastage-area').textContent = `${wpAreaWithWastage.toFixed(1)} m²`;
+    }
+
+    calculateAll();
+  </script>
+</body>
+</html>
