@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK Supermarket Unit Price Comparator — mymultitool.co.uk</title>
+  <meta name="description" content="Compare UK supermarket prices across different pack sizes, multi-packs, weights (g/kg), and volumes (ml/L) to see which item is genuinely cheaper per 100g, kg, litre, or item." />
+  <link rel="canonical" href="https://mymultitool.co.uk" />
+  <meta property="og:title" content="Supermarket Unit Price Comparator — Beat Shrinkflation &amp; Multi-Pack Traps" />
+  <meta property="og:description" content="Enter price, pack count, and weight or volume for up to 3 grocery items to instantly compare cost per 100g, kg, litre, or item." />
+  <meta property="og:type" content="website" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you calculate unit price when comparing groceries?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Divide the total price by the total weight, volume, or item count (multiplying pack quantity by individual item size first for multi-packs), then convert to a standard base unit such as cost per 100g, per kg, per 100ml, per litre, or per individual item."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are larger 'value' or multi-pack groceries always cheaper per 100g?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. UK supermarkets frequently run loyalty card offers (such as Clubcard or Nectar prices) on standard sizes, making smaller packs cheaper per 100g than larger family packs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I compare grams against kilograms or millilitres against litres?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Because 1 kg equals 1,000 g and 1 litre equals 1,000 ml, the calculator automatically converts mixed weight units or mixed volume units onto the same scale so you can compare them directly."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --primary:#1d4ed8; --accent:#eff6ff; --green:#15803d; --green-bg:#f0fdf4; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; margin:0; }
+    header { background:#0f172a; color:#fff; text-align:center; padding:2.25rem 1rem; }
+    header h1 { margin:0 0 0.5rem; font-size:1.75rem; }
+    header p { margin:0 auto; max-width:600px; color:#cbd5e1; font-size:0.95rem; }
+    .container { max-width:800px; margin:1.5rem auto; padding:0 1rem; }
+    .back-link { display:inline-block; margin-bottom:1rem; color:var(--primary); text-decoration:none; font-weight:600; font-size:0.95rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.25rem; }
+    .card h2 { font-size:1.4rem; margin:0 0 0.35rem; }
+    .subtitle { color:var(--muted); margin:0 0 1.25rem; font-size:0.95rem; }
+    .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+    @media (max-width:700px) { .grid-3 { grid-template-columns:1fr; } }
+    .item-box { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:1rem; transition:border-color 0.15s, background 0.15s; }
+    .item-box.winner { background:var(--green-bg); border:2px solid #86efac; }
+    .item-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; }
+    .item-title { font-weight:700; font-size:0.98rem; margin:0; }
+    .win-badge { background:var(--green); color:#fff; font-size:0.72rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:999px; text-transform:uppercase; }
+    .hidden { display:none; }
+    .field { margin-bottom:0.65rem; }
+    .field-row { display:grid; grid-template-columns:1fr 1.2fr; gap:0.5rem; }
+    label { display:block; font-weight:600; font-size:0.82rem; margin-bottom:0.25rem; color:var(--text); }
+    input[type="number"], input[type="text"], select { width:100%; padding:0.55rem 0.65rem; font-size:0.92rem; border:1px solid #cbd5e1; border-radius:8px; background:#fff; }
+    .unit-readout { margin-top:0.75rem; padding-top:0.65rem; border-top:1px solid var(--border); font-size:0.9rem; font-weight:700; color:var(--primary); }
+    .item-box.winner .unit-readout { color:var(--green); border-top-color:#bbf7d0; }
+    .summary-box { background:var(--accent); border:1px solid #bfdbfe; border-radius:10px; padding:1.25rem; margin:1.25rem 0 0.5rem; }
+    .verdict { font-size:1.2rem; font-weight:800; color:var(--primary); margin-bottom:0.35rem; }
+    .verdict-sub { font-size:0.92rem; color:var(--text); margin:0; }
+    .note { font-size:0.84rem; color:var(--muted); margin-top:0.75rem; }
+    footer { text-align:center; font-size:0.8rem; color:var(--muted); padding:1.5rem 1rem 2.5rem; }
+    .guide-card h2 { font-size:1.25rem; margin:0 0 0.75rem; }
+    details { border-bottom:1px solid var(--border); padding:0.85rem 0; }
+    details:last-of-type { border-bottom:none; padding-bottom:0; }
+    summary { font-weight:600; font-size:0.95rem; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; font-size:1.2rem; color:var(--primary); font-weight:700; margin-left:0.75rem; }
+    details[open] summary::after { content:"\2212"; }
+    details p { margin:0.65rem 0 0; color:var(--muted); font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>mymultitool.co.uk</h1>
+    <p>Free, instant calculators and everyday utilities built for Scotland and the UK.</p>
+  </header>
+
+  <div class="container">
+    <a href="index.html" class="back-link">&larr; All Calculators</a>
+
+    <div class="card">
+      <h2>Supermarket Unit Price Comparator</h2>
+      <p class="subtitle">Compare single packs and multi-packs (e.g. 4 &times; 150g tins vs. a single 800g tin) to find the cheapest unit price.</p>
+
+      <div class="field" style="max-width:260px; margin-bottom:1rem;">
+        <label for="unit-category">Comparison Type</label>
+        <select id="unit-category" onchange="updateUnitOptions(); calcUnitPrices();">
+          <option value="weight" selected>Weight (g / kg)</option>
+          <option value="volume">Volume (ml / Litres)</option>
+          <option value="count">Count (Items / Washes / Rolls)</option>
+        </select>
+      </div>
+
+      <div class="grid-3">
+        <!-- ITEM A -->
+        <div class="item-box" id="box-0">
+          <div class="item-header">
+            <h3 class="item-title">Option A</h3>
+            <span class="win-badge hidden" id="badge-0">Best Value</span>
+          </div>
+          <div class="field">
+            <label for="price-0">Price (£)</label>
+            <input type="number" id="price-0" value="2.50" min="0" step="0.01" oninput="calcUnitPrices()">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="packs-0">Multi-Pack Qty</label>
+              <input type="number" id="packs-0" value="4" min="1" step="1" oninput="calcUnitPrices()">
+            </div>
+            <div class="field">
+              <label for="size-0">Size Each</label>
+              <input type="number" id="size-0" value="150" min="0.01" step="any" oninput="calcUnitPrices()">
+            </div>
+          </div>
+          <div class="field">
+            <label for="unit-0">Unit</label>
+            <select id="unit-0" onchange="calcUnitPrices()"></select>
+          </div>
+          <div class="unit-readout" id="readout-0">£0.42 per 100g</div>
+        </div>
+
+        <!-- ITEM B -->
+        <div class="item-box" id="box-1">
+          <div class="item-header">
+            <h3 class="item-title">Option B</h3>
+            <span class="win-badge hidden" id="badge-1">Best Value</span>
+          </div>
+          <div class="field">
+            <label for="price-1">Price (£)</label>
+            <input type="number" id="price-1" value="3.00" min="0" step="0.01" oninput="calcUnitPrices()">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="packs-1">Multi-Pack Qty</label>
+              <input type="number" id="packs-1" value="1" min="1" step="1" oninput="calcUnitPrices()">
+            </div>
+            <div class="field">
+              <label for="size-1">Size Each</label>
+              <input type="number" id="size-1" value="800" min="0.01" step="any" oninput="calcUnitPrices()">
+            </div>
+          </div>
+          <div class="field">
+            <label for="unit-1">Unit</label>
+            <select id="unit-1" onchange="calcUnitPrices()"></select>
+          </div>
+          <div class="unit-readout" id="readout-1">£0.38 per 100g</div>
+        </div>
+        <!-- ITEM C (OPTIONAL) -->
+        <div class="item-box" id="box-2">
+          <div class="item-header">
+            <h3 class="item-title">Option C (Optional)</h3>
+            <span class="win-badge hidden" id="badge-2">Best Value</span>
+          </div>
+          <div class="field">
+            <label for="price-2">Price (£)</label>
+            <input type="number" id="price-2" placeholder="e.g. 1.80" min="0" step="0.01" oninput="calcUnitPrices()">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="packs-2">Multi-Pack Qty</label>
+              <input type="number" id="packs-2" value="1" min="1" step="1" oninput="calcUnitPrices()">
+            </div>
+            <div class="field">
+              <label for="size-2">Size Each</label>
+              <input type="number" id="size-2" placeholder="e.g. 400" min="0.01" step="any" oninput="calcUnitPrices()">
+            </div>
+          </div>
+          <div class="field">
+            <label for="unit-2">Unit</label>
+            <select id="unit-2" onchange="calcUnitPrices()"></select>
+          </div>
+          <div class="unit-readout" id="readout-2">—</div>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div class="verdict" id="verdict-title">Option B is the best value</div>
+        <p class="verdict-sub" id="verdict-sub">Comparing total quantities on an equal basis.</p>
+      </div>
+      <p class="note">Tip: For a single pack or loose item, leave Multi-Pack Qty set to 1.</p>
+    </div>
+
+    <!-- FAQ Accordion Card -->
+    <div class="card guide-card">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>How do you calculate unit price when comparing groceries?</summary>
+        <p>Multiply the Multi-Pack Qty by the individual item size to get the total weight, volume, or count, then divide the price by that total. Converting everything to a standard base (such as cost per 100g, per kg, per 100ml, per litre, or per item) lets you spot the cheapest option immediately.</p>
+      </details>
+      <details>
+        <summary>Are larger 'value' or multi-pack groceries always cheaper per 100g?</summary>
+        <p>No. UK supermarkets frequently put standard sizes on loyalty card promotions (such as Clubcard or Nectar prices), making two smaller packs cheaper per 100g than a larger family pack.</p>
+      </details>
+      <details>
+        <summary>Can I compare grams against kilograms or millilitres against litres?</summary>
+        <p>Yes. Because 1 kg equals 1,000 g and 1 litre equals 1,000 ml, the comparator automatically converts mixed weight units or mixed volume units onto the exact same scale.</p>
+      </details>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 mymultitool.co.uk &bull; Free UK shopping and household calculators.
+  </footer>
+
+  <script>
+    const UNIT_CONFIG = {
+      weight: {
+        options: [
+          { value: 'g', label: 'Grams (g)', factor: 1 },
+          { value: 'kg', label: 'Kilograms (kg)', factor: 1000 }
+        ],
+        primaryLabel: 'per 100g',
+        primaryScale: 100,
+        secondaryLabel: 'per kg',
+        secondaryScale: 1000
+      },
+      volume: {
+        options: [
+          { value: 'ml', label: 'Millilitres (ml)', factor: 1 },
+          { value: 'l', label: 'Litres (L)', factor: 1000 }
+        ],
+        primaryLabel: 'per 100ml',
+        primaryScale: 100,
+        secondaryLabel: 'per Litre',
+        secondaryScale: 1000
+      },
+      count: {
+        options: [
+          { value: 'item', label: 'Items / Washes / Rolls', factor: 1 }
+        ],
+        primaryLabel: 'per item',
+        primaryScale: 1,
+        secondaryLabel: null,
+        secondaryScale: null
+      }
+    };
+
+    function formatUnitCost(amount) {
+      if (amount < 0.01) return `${(amount * 100).toFixed(2)}p`;
+      if (amount < 1) return `${(amount * 100).toFixed(1)}p`;
+      return `£${amount.toFixed(2)}`;
+    }
+
+    function updateUnitOptions() {
+      const cat = document.getElementById('unit-category').value;
+      const opts = UNIT_CONFIG[cat].options;
+
+      for (let i = 0; i < 3; i++) {
+        const sel = document.getElementById(`unit-${i}`);
+        sel.innerHTML = opts.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
+      }
+    }
+
+    function calcUnitPrices() {
+      const cat = document.getElementById('unit-category').value;
+      const cfg = UNIT_CONFIG[cat];
+      const names = ['Option A', 'Option B', 'Option C'];
+      const results = [];
+
+      for (let i = 0; i < 3; i++) {
+        document.getElementById(`box-${i}`).classList.remove('winner');
+        document.getElementById(`badge-${i}`).classList.add('hidden');
+
+        const price = parseFloat(document.getElementById(`price-${i}`).value);
+        const packs = parseFloat(document.getElementById(`packs-${i}`).value) || 1;
+        const size = parseFloat(document.getElementById(`size-${i}`).value);
+        const unitVal = document.getElementById(`unit-${i}`).value;
+        const readoutEl = document.getElementById(`readout-${i}`);
+
+        if (isNaN(price) || price <= 0 || isNaN(size) || size <= 0) {
+          readoutEl.textContent = '—';
+          continue;
+        }
+
+        const unitObj = cfg.options.find(o => o.value === unitVal) || cfg.options[0];
+        const totalBaseUnits = packs * size * unitObj.factor;
+        const costPerBaseUnit = price / totalBaseUnits;
+        const primaryCost = costPerBaseUnit * cfg.primaryScale;
+
+        let text = `${formatUnitCost(primaryCost)} ${cfg.primaryLabel}`;
+        if (cfg.secondaryLabel) {
+          const secondaryCost = costPerBaseUnit * cfg.secondaryScale;
+          text += ` (£${secondaryCost.toFixed(2)} ${cfg.secondaryLabel})`;
+        }
+        readoutEl.textContent = text;
+
+        results.push({ index: i, name: names[i], costPerBaseUnit, totalBaseUnits, price });
+      }
+
+      const verdictTitle = document.getElementById('verdict-title');
+      const verdictSub = document.getElementById('verdict-sub');
+
+      if (results.length < 2) {
+        verdictTitle.textContent = 'Enter at least two options to compare';
+        verdictSub.textContent = 'Add a price and size for Option A and Option B above.';
+        return;
+      }
+
+      results.sort((a, b) => a.costPerBaseUnit - b.costPerBaseUnit);
+      const best = results[0];
+      const second = results[1];
+
+      const diffPct = ((second.costPerBaseUnit - best.costPerBaseUnit) / second.costPerBaseUnit) * 100;
+
+      if (diffPct < 0.1) {
+        verdictTitle.textContent = `${best.name} and ${second.name} are the exact same unit price`;
+        verdictSub.textContent = 'Neither pack offers a unit-price saving over the other.';
+      } else {
+        document.getElementById(`box-${best.index}`).classList.add('winner');
+        document.getElementById(`badge-${best.index}`).classList.remove('hidden');
+
+        verdictTitle.textContent = `${best.name} is the best value (${diffPct.toFixed(1)}% cheaper)`;
+        const totalLabel = cat === 'weight'
+          ? `${best.totalBaseUnits >= 1000 ? (best.totalBaseUnits / 1000) + 'kg' : best.totalBaseUnits + 'g'}`
+          : cat === 'volume'
+            ? `${best.totalBaseUnits >= 1000 ? (best.totalBaseUnits / 1000) + 'L' : best.totalBaseUnits + 'ml'}`
+            : `${best.totalBaseUnits} item${best.totalBaseUnits !== 1 ? 's' : ''}`;
+        verdictSub.textContent = `${best.name} gives you ${totalLabel} for £${best.price.toFixed(2)}, saving ${diffPct.toFixed(1)}% per unit compared to ${second.name}.`;
+      }
+    }
+
+    updateUnitOptions();
+    calcUnitPrices();
+  </script>
+</body>
+</html>
