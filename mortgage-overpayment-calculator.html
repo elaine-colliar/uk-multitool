@@ -3,188 +3,166 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mortgage Overpayment &amp; Renewal Calculator UK | MyMultiTool</title>
-  <meta name="description" content="Free UK mortgage overpayment and remortgage comparison calculator. See how much interest and time you save by overpaying monthly, or compare a fee-free deal against a lower rate with a product fee." />
-  <meta name="keywords" content="mortgage overpayment calculator UK, remortgage comparison calculator, mortgage fee vs rate calculator, early repayment calculator UK, mortgage renewal calculator" />
+  <title>UK Mortgage Overpayment &amp; Renewal Calculator (2026/27) — mymultitool.co.uk</title>
+  <meta name="description" content="Calculate how much interest and time you save by overpaying your UK mortgage monthly, or compare a higher-rate/no-fee deal against a lower-rate/high-fee remortgage deal." />
   <link rel="canonical" href="https://mymultitool.co.uk" />
-
-  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="UK Mortgage Overpayment &amp; Renewal Calculator — mymultitool.co.uk" />
+  <meta property="og:description" content="See how many years and pounds you save by overpaying your UK mortgage, or compare fee vs. fee-free fixed-rate renewal deals." />
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="en_GB" />
-  <meta property="og:site_name" content="MyMultiTool" />
-  <meta property="og:title" content="Mortgage Overpayment &amp; Renewal Calculator UK" />
-  <meta property="og:description" content="Calculate how many years and pounds you can shave off your UK mortgage, or compare two fixed-rate remortgage deals factoring in arrangement fees." />
-  <meta property="og:url" content="https://mymultitool.co.uk" />
 
-  <!-- JSON-LD Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "FAQPage",
+    "mainEntity": [
       {
-        "@type": "WebApplication",
-        "name": "Mortgage Overpayment & Renewal Calculator UK",
-        "url": "https://mymultitool.co.uk",
-        "applicationCategory": "FinanceApplication",
-        "operatingSystem": "All",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "GBP"
+        "@type": "Question",
+        "name": "How much can I overpay on my mortgage without a penalty in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most UK fixed-rate and tracker mortgages allow you to overpay up to 10% of your remaining mortgage balance each year without paying an Early Repayment Charge (ERC). Always check your lender's annual allowance rules first."
         }
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How much can I overpay on my mortgage without a penalty in the UK?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Most UK fixed-rate and tracker mortgages allow you to overpay up to 10% of your remaining mortgage balance each year without paying an Early Repayment Charge (ERC). Always check your lender's annual allowance rules first."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is it better to take a lower mortgage rate with a fee or a higher rate with no fee?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "It depends on your loan size and fixed period. Generally, if you have a larger mortgage balance (often above £150,000), a lower interest rate with a £999 product fee saves more over a 2- or 5-year fix. For smaller balances, a fee-free deal is often cheaper overall."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does overpaying a mortgage reduce my monthly payments or my term?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "By default, most UK lenders keep your monthly payment the same and shorten your overall mortgage term, which maximises the interest you save. Some lenders let you request lower monthly payments instead."
-            }
-          }
-        ]
+        "@type": "Question",
+        "name": "Is it better to take a lower mortgage rate with a fee or a higher rate with no fee?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on your loan size and fixed period. Generally, if you have a larger mortgage balance (often above £150,000), a lower interest rate with a £999 product fee saves more over a 2- or 5-year fix. For smaller balances, a fee-free deal is often cheaper overall."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does overpaying a mortgage reduce my monthly payments or my term?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "By default, most UK lenders keep your monthly payment the same and shorten your overall mortgage term, which maximises the interest you save. Some lenders let you request lower monthly payments instead."
+        }
       }
     ]
   }
   </script>
 
-  <script src="https://tailwindcss.com"></script>
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --primary:#1d4ed8; --accent:#eff6ff; --green:#15803d; --green-bg:#f0fdf4; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; margin:0; }
+    header { background:#0f172a; color:#fff; text-align:center; padding:2.25rem 1rem; }
+    header h1 { margin:0 0 0.5rem; font-size:1.75rem; }
+    header p { margin:0 auto; max-width:600px; color:#cbd5e1; font-size:0.95rem; }
+    .container { max-width:800px; margin:1.5rem auto; padding:0 1rem; }
+    .back-link { display:inline-block; margin-bottom:1rem; color:var(--primary); text-decoration:none; font-weight:600; font-size:0.95rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.25rem; }
+    .card h2 { font-size:1.4rem; margin:0 0 0.35rem; }
+    .card h3 { font-size:1.05rem; margin:1.25rem 0 0.75rem; color:var(--text); border-bottom:1px solid var(--border); padding-bottom:0.35rem; }
+    .subtitle { color:var(--muted); margin:0 0 1.25rem; font-size:0.95rem; }
+    .tabs { display:flex; gap:0.5rem; margin-bottom:1.25rem; border-bottom:1px solid var(--border); padding-bottom:0.75rem; }
+    .tab-btn { padding:0.55rem 1rem; font-size:0.9rem; font-weight:600; border:1px solid var(--border); border-radius:8px; background:#fff; color:var(--muted); cursor:pointer; }
+    .tab-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .hidden { display:none; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+    @media (max-width:650px) { .grid, .grid-3 { grid-template-columns:1fr; } }
+    .field { margin-bottom:0.75rem; }
+    label { display:block; font-weight:600; font-size:0.88rem; margin-bottom:0.3rem; }
+    input[type="number"], select { width:100%; padding:0.6rem 0.75rem; font-size:0.95rem; border:1px solid #cbd5e1; border-radius:8px; background:#fff; }
+    .deal-box { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:1rem; }
+    .deal-box h4 { margin:0 0 0.75rem; font-size:0.95rem; color:var(--text); }
+    .summary-box { background:var(--accent); border:1px solid #bfdbfe; border-radius:10px; padding:1.25rem; margin:1.25rem 0 0.5rem; }
+    .verdict { font-size:1.2rem; font-weight:800; color:var(--primary); margin-bottom:0.35rem; }
+    .verdict-sub { font-size:0.92rem; color:var(--text); margin:0; }
+    .stats-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem; padding-top:1rem; border-top:1px solid #bfdbfe; }
+    .stat-label { font-size:0.82rem; color:var(--muted); font-weight:600; text-transform:uppercase; }
+    .stat-val { font-size:1.35rem; font-weight:700; color:var(--text); }
+    .note { font-size:0.84rem; color:var(--muted); margin-top:0.75rem; }
+    footer { text-align:center; font-size:0.8rem; color:var(--muted); padding:1.5rem 1rem 2.5rem; }
+    .guide-card h2 { font-size:1.25rem; margin:0 0 0.75rem; }
+    details { border-bottom:1px solid var(--border); padding:0.85rem 0; }
+    details:last-of-type { border-bottom:none; padding-bottom:0; }
+    summary { font-weight:600; font-size:0.95rem; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; font-size:1.2rem; color:var(--primary); font-weight:700; margin-left:0.75rem; }
+    details[open] summary::after { content:"\2212"; }
+    details p { margin:0.65rem 0 0; color:var(--muted); font-size:0.9rem; }
+  </style>
 </head>
-<body class="bg-slate-50 min-h-screen font-sans text-slate-800">
+<body>
+  <header>
+    <h1>mymultitool.co.uk</h1>
+    <p>Free, instant calculators and everyday utilities built for Scotland and the UK.</p>
+  </header>
 
-  <!-- Top Navigation Bar -->
-  <nav class="bg-white border-b border-slate-200 sticky top-0 z-10">
-    <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-2 font-bold text-slate-900 hover:text-blue-600 transition-colors">
-        <span class="bg-blue-600 text-white text-xs font-extrabold px-2 py-1 rounded">UK</span>
-        <span>MyMultiTool</span>
-      </a>
-      <a href="/" class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors">
-        <svg xmlns="http://w3.org" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-        </svg>
-        Back to All Tools
-      </a>
-    </div>
-  </nav>
+  <div class="container">
+    <a href="index.html" class="back-link">&larr; All Calculators</a>
 
-  <!-- Main Calculator Container -->
-  <div class="max-w-4xl mx-auto px-4 py-8">
-    <!-- Header -->
-    <div class="mb-6">
-      <span class="inline-block bg-blue-50 text-blue-600 text-xs font-semibold px-2.5 py-1 rounded-md mb-2">
-        Property &amp; Finance
-      </span>
-      <h1 class="text-2xl font-bold text-slate-900">Mortgage Overpayment &amp; Renewal Calculator</h1>
-      <p class="text-sm text-slate-600 mt-1">
-        Calculate interest and term savings from monthly overpayments, or compare two remortgage deals over a fixed term.
-      </p>
-    </div>
+    <div class="card">
+      <h2>Mortgage Overpayment &amp; Renewal Calculator</h2>
+      <p class="subtitle">See how much interest and time you save by overpaying monthly, or compare a fee-free deal against a lower-rate deal with a product fee.</p>
 
-    <!-- Mode Switcher Tabs -->
-    <div class="flex border-b border-slate-200 mb-6">
-      <button id="tab-overpay" onclick="switchTab('overpay')" class="px-5 py-2.5 text-sm font-semibold border-b-2 border-blue-600 text-blue-600 focus:outline-none">
-        Overpayment Savings
-      </button>
-      <button id="tab-compare" onclick="switchTab('compare')" class="px-5 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 focus:outline-none">
-        Renewal Deal Comparison
-      </button>
-    </div>
-
-    <!-- TAB 1: OVERPAYMENT CALCULATOR -->
-    <div id="panel-overpay" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Inputs Card -->
-      <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
-        <h2 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">Your Mortgage Details</h2>
-        
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Remaining Mortgage Balance (£)</label>
-          <input type="number" id="op-balance" value="220000" min="1000" step="1000" oninput="calcOverpayment()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
-        </div>
-
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Interest Rate (%)</label>
-            <input type="number" id="op-rate" value="4.5" min="0.1" max="20" step="0.05" oninput="calcOverpayment()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Remaining Term (Years)</label>
-            <input type="number" id="op-years" value="25" min="1" max="40" step="1" oninput="calcOverpayment()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Monthly Overpayment (£)</label>
-          <input type="number" id="op-extra" value="200" min="0" step="25" oninput="calcOverpayment()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
-          <p class="text-xs text-slate-400 mt-1">Note: Most UK lenders allow up to 10% overpayment per year fee-free.</p>
-        </div>
+      <div class="tabs">
+        <button id="tab-overpay" class="tab-btn active" onclick="switchTab('overpay')">Overpayment Savings</button>
+        <button id="tab-compare" class="tab-btn" onclick="switchTab('compare')">Renewal Deal Comparison</button>
       </div>
 
-      <!-- Results Card -->
-      <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col justify-between">
-        <div>
-          <h2 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2 mb-4">Estimated Savings</h2>
-          
-          <div class="bg-blue-50 border border-blue-100 rounded-lg p-4 mb-4">
-            <div class="text-xs font-semibold text-blue-600 uppercase">Total Interest Saved</div>
-            <div id="res-interest-saved" class="text-3xl font-bold text-blue-700 mt-1">£0</div>
-            <div id="res-time-saved" class="text-sm font-medium text-blue-800 mt-1">Mortgage-free 0 years, 0 months earlier</div>
+      <!-- TAB 1: OVERPAYMENT SAVINGS -->
+      <div id="panel-overpay">
+        <div class="grid">
+          <div class="field">
+            <label for="op-balance">Remaining Mortgage Balance (£)</label>
+            <input type="number" id="op-balance" value="220000" min="1000" step="1000" oninput="calcOverpayment()">
           </div>
+          <div class="field">
+            <label for="op-rate">Interest Rate (%)</label>
+            <input type="number" id="op-rate" value="4.5" min="0.1" max="20" step="0.05" oninput="calcOverpayment()">
+          </div>
+          <div class="field">
+            <label for="op-years">Remaining Term (Years)</label>
+            <input type="number" id="op-years" value="25" min="1" max="40" step="1" oninput="calcOverpayment()">
+          </div>
+          <div class="field">
+            <label for="op-extra">Monthly Overpayment (£)</label>
+            <input type="number" id="op-extra" value="200" min="0" step="25" oninput="calcOverpayment()">
+          </div>
+        </div>
 
-          <div class="space-y-3 text-sm">
-            <div class="flex justify-between py-1.5 border-b border-slate-100">
-              <span class="text-slate-600">Standard Monthly Payment</span>
-              <span id="res-std-monthly" class="font-semibold text-slate-900">£0</span>
+        <div class="summary-box">
+          <div class="verdict" id="res-interest-saved">£0 total interest saved</div>
+          <p class="verdict-sub" id="res-time-saved">Mortgage-free 0 years, 0 months earlier</p>
+          <div class="stats-row">
+            <div>
+              <div class="stat-label">Standard Monthly Payment</div>
+              <div class="stat-val" id="res-std-monthly">£0</div>
             </div>
-            <div class="flex justify-between py-1.5 border-b border-slate-100">
-              <span class="text-slate-600">New Monthly Payment</span>
-              <span id="res-new-monthly" class="font-semibold text-slate-900">£0</span>
+            <div>
+              <div class="stat-label">New Monthly Payment</div>
+              <div class="stat-val" id="res-new-monthly">£0</div>
             </div>
-            <div class="flex justify-between py-1.5 border-b border-slate-100">
-              <span class="text-slate-600">Total Interest (Without Overpaying)</span>
-              <span id="res-std-interest" class="font-medium text-slate-700">£0</span>
+            <div>
+              <div class="stat-label">Total Interest (Standard)</div>
+              <div class="stat-val" id="res-std-interest">£0</div>
             </div>
-            <div class="flex justify-between py-1.5">
-              <span class="text-slate-600">Total Interest (With Overpaying)</span>
-              <span id="res-new-interest" class="font-medium text-slate-700">£0</span>
+            <div>
+              <div class="stat-label">Total Interest (Overpaying)</div>
+              <div class="stat-val" id="res-new-interest">£0</div>
             </div>
           </div>
         </div>
+        <p class="note">Note: Most UK fixed-rate and tracker mortgages allow up to 10% overpayment per year without Early Repayment Charges (ERCs).</p>
       </div>
-    </div>
-    <!-- TAB 2: RENEWAL DEAL COMPARISON -->
-    <div id="panel-compare" class="hidden space-y-6">
-      <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-6 border-b border-slate-100">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Mortgage Balance (£)</label>
-            <input type="number" id="cmp-balance" value="220000" step="1000" oninput="calcComparison()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+      <!-- TAB 2: RENEWAL DEAL COMPARISON -->
+      <div id="panel-compare" class="hidden">
+        <div class="grid-3">
+          <div class="field">
+            <label for="cmp-balance">Mortgage Balance (£)</label>
+            <input type="number" id="cmp-balance" value="220000" step="1000" oninput="calcComparison()">
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Full Mortgage Term (Years)</label>
-            <input type="number" id="cmp-term" value="25" min="1" max="40" oninput="calcComparison()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          <div class="field">
+            <label for="cmp-term">Full Mortgage Term (Years)</label>
+            <input type="number" id="cmp-term" value="25" min="1" max="40" oninput="calcComparison()">
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Fixed Deal Period (Years)</label>
-            <select id="cmp-fix" onchange="calcComparison()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-blue-500">
+          <div class="field">
+            <label for="cmp-fix">Fixed Deal Period</label>
+            <select id="cmp-fix" onchange="calcComparison()">
               <option value="2">2-Year Fixed</option>
               <option value="3">3-Year Fixed</option>
               <option value="5" selected>5-Year Fixed</option>
@@ -193,84 +171,71 @@
           </div>
         </div>
 
-        <!-- Deal A vs Deal B -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6">
-          <!-- Deal A -->
-          <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-3">
-            <h3 class="text-sm font-bold text-slate-800">Deal A (e.g., Higher Rate / No Fee)</h3>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Interest Rate (%)</label>
-                <input type="number" id="cmp-rate-a" value="4.49" step="0.01" oninput="calcComparison()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Product Fee (£)</label>
-                <input type="number" id="cmp-fee-a" value="0" step="50" oninput="calcComparison()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm">
-              </div>
+        <div class="grid" style="margin-top:0.5rem;">
+          <div class="deal-box">
+            <h4>Deal A (Higher Rate / No Fee)</h4>
+            <div class="field">
+              <label for="cmp-rate-a">Interest Rate (%)</label>
+              <input type="number" id="cmp-rate-a" value="4.49" step="0.01" oninput="calcComparison()">
             </div>
-            <div class="pt-2 text-sm space-y-1">
-              <div class="flex justify-between"><span class="text-slate-600">Monthly Payment:</span> <span id="res-a-monthly" class="font-semibold">£0</span></div>
-              <div class="flex justify-between"><span class="text-slate-600">True Cost Over Fixed Term:</span> <span id="res-a-total" class="font-bold text-slate-900">£0</span></div>
+            <div class="field">
+              <label for="cmp-fee-a">Product Fee (£)</label>
+              <input type="number" id="cmp-fee-a" value="0" step="50" oninput="calcComparison()">
             </div>
           </div>
 
-          <!-- Deal B -->
-          <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-3">
-            <h3 class="text-sm font-bold text-slate-800">Deal B (e.g., Lower Rate / With Fee)</h3>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Interest Rate (%)</label>
-                <input type="number" id="cmp-rate-b" value="4.19" step="0.01" oninput="calcComparison()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Product Fee (£)</label>
-                <input type="number" id="cmp-fee-b" value="999" step="50" oninput="calcComparison()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm">
-              </div>
+          <div class="deal-box">
+            <h4>Deal B (Lower Rate / With Fee)</h4>
+            <div class="field">
+              <label for="cmp-rate-b">Interest Rate (%)</label>
+              <input type="number" id="cmp-rate-b" value="4.19" step="0.01" oninput="calcComparison()">
             </div>
-            <div class="pt-2 text-sm space-y-1">
-              <div class="flex justify-between"><span class="text-slate-600">Monthly Payment:</span> <span id="res-b-monthly" class="font-semibold">£0</span></div>
-              <div class="flex justify-between"><span class="text-slate-600">True Cost Over Fixed Term:</span> <span id="res-b-total" class="font-bold text-slate-900">£0</span></div>
+            <div class="field">
+              <label for="cmp-fee-b">Product Fee (£)</label>
+              <input type="number" id="cmp-fee-b" value="999" step="50" oninput="calcComparison()">
             </div>
           </div>
         </div>
 
-        <!-- Verdict Banner -->
-        <div id="cmp-verdict" class="mt-6 bg-blue-50 border border-blue-100 rounded-lg p-4 text-center">
-          <span class="text-sm font-bold text-blue-800">Calculating best deal...</span>
+        <div class="summary-box">
+          <div class="verdict" id="cmp-verdict">Calculating best deal...</div>
+          <p class="verdict-sub" id="cmp-verdict-sub">Comparing net cost (total payments + product fee minus equity paid off) over the fixed period.</p>
+          <div class="stats-row">
+            <div>
+              <div class="stat-label">Deal A Monthly / Net Cost</div>
+              <div class="stat-val" id="res-a-summary">£0 / £0</div>
+            </div>
+            <div>
+              <div class="stat-label">Deal B Monthly / Net Cost</div>
+              <div class="stat-val" id="res-b-summary">£0 / £0</div>
+            </div>
+          </div>
         </div>
       </div>
+    </div>
+
+    <!-- FAQ Accordion Card matching your Rent vs Buy page -->
+    <div class="card guide-card">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>How much can I overpay on my mortgage without a penalty in the UK?</summary>
+        <p>Most UK fixed-rate and tracker mortgages allow you to overpay up to 10% of your remaining mortgage balance each year without paying an Early Repayment Charge (ERC). Always check your lender's annual allowance rules first.</p>
+      </details>
+      <details>
+        <summary>Is it better to take a lower mortgage rate with a fee or a higher rate with no fee?</summary>
+        <p>It depends on your loan size and fixed period. Generally, if you have a larger mortgage balance (often above £150,000), a lower interest rate with a £999 product fee saves more over a 2- or 5-year fix. For smaller balances, a fee-free deal is often cheaper overall.</p>
+      </details>
+      <details>
+        <summary>Does overpaying a mortgage reduce my monthly payments or my term?</summary>
+        <p>By default, most UK lenders keep your monthly payment the same and shorten your overall mortgage term, which maximises the interest you save. Some lenders let you request lower monthly payments instead.</p>
+      </details>
     </div>
   </div>
 
-  <!-- Visible FAQ Section -->
-  <section class="max-w-4xl mx-auto px-4 pb-12">
-    <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-5">
-      <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">Frequently Asked Questions</h2>
+  <footer>
+    &copy; 2026 mymultitool.co.uk &bull; Figures are for illustrative purposes only and do not constitute regulated financial advice.
+  </footer>
 
-      <div>
-        <h3 class="text-sm font-bold text-slate-900">How much can I overpay on my mortgage without a penalty in the UK?</h3>
-        <p class="text-sm text-slate-600 mt-1 leading-relaxed">
-          Most UK fixed-rate and tracker mortgages allow you to overpay up to 10% of your remaining mortgage balance each year without paying an Early Repayment Charge (ERC). Always check your lender's annual allowance rules first.
-        </p>
-      </div>
-
-      <div>
-        <h3 class="text-sm font-bold text-slate-900">Is it better to take a lower mortgage rate with a fee or a higher rate with no fee?</h3>
-        <p class="text-sm text-slate-600 mt-1 leading-relaxed">
-          It depends on your loan size and fixed period. Generally, if you have a larger mortgage balance (often above £150,000), a lower interest rate with a £999 product fee saves more over a 2- or 5-year fix. For smaller balances, a fee-free deal is often cheaper overall.
-        </p>
-      </div>
-
-      <div>
-        <h3 class="text-sm font-bold text-slate-900">Does overpaying a mortgage reduce my monthly payments or my term?</h3>
-        <p class="text-sm text-slate-600 mt-1 leading-relaxed">
-          By default, most UK lenders keep your monthly payment the same and shorten your overall mortgage term, which maximises the interest you save. Some lenders let you request lower monthly payments instead.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Calculator Script -->
   <script>
     const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
     const gbpExact = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -279,14 +244,8 @@
       const isOverpay = tab === 'overpay';
       document.getElementById('panel-overpay').classList.toggle('hidden', !isOverpay);
       document.getElementById('panel-compare').classList.toggle('hidden', isOverpay);
-
-      document.getElementById('tab-overpay').className = isOverpay
-        ? 'px-5 py-2.5 text-sm font-semibold border-b-2 border-blue-600 text-blue-600 focus:outline-none'
-        : 'px-5 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 focus:outline-none';
-
-      document.getElementById('tab-compare').className = !isOverpay
-        ? 'px-5 py-2.5 text-sm font-semibold border-b-2 border-blue-600 text-blue-600 focus:outline-none'
-        : 'px-5 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 focus:outline-none';
+      document.getElementById('tab-overpay').classList.toggle('active', isOverpay);
+      document.getElementById('tab-compare').classList.toggle('active', !isOverpay);
     }
 
     function getMonthlyPayment(principal, annualRate, totalMonths) {
@@ -306,9 +265,7 @@
       const stdMonthly = getMonthlyPayment(P, rate, totalMonths);
       const stdTotalInterest = (stdMonthly * totalMonths) - P;
 
-      let bal = P;
-      let monthsWithExtra = 0;
-      let interestWithExtra = 0;
+      let bal = P, monthsWithExtra = 0, interestWithExtra = 0;
       const newMonthly = stdMonthly + extra;
 
       while (bal > 0 && monthsWithExtra < totalMonths) {
@@ -325,7 +282,7 @@
       const yrsSaved = Math.floor(monthsSaved / 12);
       const mosSaved = monthsSaved % 12;
 
-      document.getElementById('res-interest-saved').textContent = gbp.format(interestSaved);
+      document.getElementById('res-interest-saved').textContent = `${gbp.format(interestSaved)} total interest saved`;
       document.getElementById('res-time-saved').textContent = `Mortgage-free ${yrsSaved} year${yrsSaved !== 1 ? 's' : ''}, ${mosSaved} month${mosSaved !== 1 ? 's' : ''} earlier`;
       document.getElementById('res-std-monthly').textContent = gbpExact.format(stdMonthly);
       document.getElementById('res-new-monthly').textContent = gbpExact.format(newMonthly);
@@ -337,7 +294,6 @@
       const P = parseFloat(document.getElementById('cmp-balance').value) || 0;
       const termMonths = (parseFloat(document.getElementById('cmp-term').value) || 25) * 12;
       const fixMonths = (parseFloat(document.getElementById('cmp-fix').value) || 5) * 12;
-
       const rateA = parseFloat(document.getElementById('cmp-rate-a').value) || 0;
       const feeA = parseFloat(document.getElementById('cmp-fee-a').value) || 0;
       const rateB = parseFloat(document.getElementById('cmp-rate-b').value) || 0;
@@ -349,31 +305,26 @@
         let bal = P;
         const limit = Math.min(fixMonths, termMonths);
         for (let i = 0; i < limit; i++) {
-          const interest = bal * r;
-          bal -= (monthly - interest);
+          bal -= (monthly - (bal * r));
         }
-        const equityPaid = P - bal;
-        const totalPaid = (monthly * limit) + fee;
-        const trueCost = totalPaid - equityPaid;
+        const trueCost = ((monthly * limit) + fee) - (P - bal);
         return { monthly, trueCost };
       }
 
       const dealA = evaluateDeal(rateA, feeA);
       const dealB = evaluateDeal(rateB, feeB);
 
-      document.getElementById('res-a-monthly').textContent = gbpExact.format(dealA.monthly);
-      document.getElementById('res-a-total').textContent = gbp.format(dealA.trueCost);
-      document.getElementById('res-b-monthly').textContent = gbpExact.format(dealB.monthly);
-      document.getElementById('res-b-total').textContent = gbp.format(dealB.trueCost);
+      document.getElementById('res-a-summary').textContent = `${gbpExact.format(dealA.monthly)} / ${gbp.format(dealA.trueCost)}`;
+      document.getElementById('res-b-summary').textContent = `${gbpExact.format(dealB.monthly)} / ${gbp.format(dealB.trueCost)}`;
 
       const diff = Math.abs(dealA.trueCost - dealB.trueCost);
       const verdictEl = document.getElementById('cmp-verdict');
       if (diff < 1) {
-        verdictEl.innerHTML = `<span class="text-sm font-bold text-blue-800">Both deals cost roughly the same over the fixed period.</span>`;
+        verdictEl.textContent = 'Both deals cost roughly the same';
       } else if (dealA.trueCost < dealB.trueCost) {
-        verdictEl.innerHTML = `<span class="text-sm font-bold text-blue-800">Deal A is cheaper by ${gbp.format(diff)} over the ${fixMonths / 12}-year fixed period (factoring in fees &amp; equity).</span>`;
+        verdictEl.textContent = `Deal A saves ${gbp.format(diff)} over ${fixMonths / 12} years`;
       } else {
-        verdictEl.innerHTML = `<span class="text-sm font-bold text-blue-800">Deal B is cheaper by ${gbp.format(diff)} over the ${fixMonths / 12}-year fixed period (factoring in fees &amp; equity).</span>`;
+        verdictEl.textContent = `Deal B saves ${gbp.format(diff)} over ${fixMonths / 12} years`;
       }
     }
 
