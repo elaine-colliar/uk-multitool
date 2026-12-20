@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK Concrete, Gravel &amp; Topsoil Calculator — mymultitool.co.uk</title>
+  <meta name="description" content="Calculate how many cubic metres, tonnes, 25kg bags, or 850kg bulk dumpy bags of concrete, MOT Type 1, gravel, sand, or topsoil you need for driveways, patios, and garden beds." />
+  <link rel="canonical" href="https://mymultitool.co.uk" />
+  <meta property="og:title" content="UK Concrete, Gravel &amp; Topsoil Calculator — m³, Tonnes &amp; Bulk Bags" />
+  <meta property="og:description" content="Enter length, width, and depth to calculate cubic metres, tonnes, 25kg bags, and 850kg bulk bags for concrete, gravel, MOT Type 1, sand, and topsoil." />
+  <meta property="og:type" content="website" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does a UK bulk dumpy bag of gravel, sand, or topsoil weigh?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most UK builders' merchants (such as Travis Perkins, Jewson, Wickes, and B&Q) supply standard bulk bags containing roughly 800kg to 850kg of aggregate or sand, which equals approximately 0.5 to 0.55 cubic metres."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How deep should gravel or MOT Type 1 sub-base be?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For decorative garden borders, 40mm to 50mm of gravel is usually enough. For pedestrian paths, use 50mm of gravel over 75mm to 100mm of compacted MOT Type 1. For driveways, use 50mm of gravel over at least 150mm of compacted MOT Type 1."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I add extra allowance for compaction or uneven ground?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Adding 10% allowance accounts for compaction (especially with MOT Type 1 sub-base and topsoil) and slight variations in ground level."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --primary:#1d4ed8; --accent:#eff6ff; --green:#15803d; --green-bg:#f0fdf4; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; margin:0; }
+    header { background:#0f172a; color:#fff; text-align:center; padding:2.25rem 1rem; }
+    header h1 { margin:0 0 0.5rem; font-size:1.75rem; }
+    header p { margin:0 auto; max-width:600px; color:#cbd5e1; font-size:0.95rem; }
+    .container { max-width:800px; margin:1.5rem auto; padding:0 1rem; }
+    .back-link { display:inline-block; margin-bottom:1rem; color:var(--primary); text-decoration:none; font-weight:600; font-size:0.95rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.25rem; }
+    .card h2 { font-size:1.4rem; margin:0 0 0.35rem; }
+    .subtitle { color:var(--muted); margin:0 0 1.25rem; font-size:0.95rem; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+    @media (max-width:650px) { .grid, .grid-3 { grid-template-columns:1fr; } }
+    .field { margin-bottom:0.75rem; }
+    label { display:block; font-weight:600; font-size:0.88rem; margin-bottom:0.3rem; }
+    input[type="number"], select { width:100%; padding:0.6rem 0.75rem; font-size:0.95rem; border:1px solid #cbd5e1; border-radius:8px; background:#fff; }
+    .hint { font-size:0.8rem; color:var(--muted); margin-top:0.25rem; }
+    .summary-box { background:var(--accent); border:1px solid #bfdbfe; border-radius:10px; padding:1.25rem; margin:1.25rem 0 0.5rem; }
+    .verdict { font-size:1.25rem; font-weight:800; color:var(--primary); margin-bottom:0.35rem; }
+    .verdict-sub { font-size:0.92rem; color:var(--text); margin:0; }
+    .stats-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem; padding-top:1rem; border-top:1px solid #bfdbfe; }
+    .stat-label { font-size:0.82rem; color:var(--muted); font-weight:600; text-transform:uppercase; }
+    .stat-val { font-size:1.3rem; font-weight:700; color:var(--text); }
+    .note { font-size:0.84rem; color:var(--muted); margin-top:0.75rem; }
+    footer { text-align:center; font-size:0.8rem; color:var(--muted); padding:1.5rem 1rem 2.5rem; }
+    .guide-card h2 { font-size:1.25rem; margin:0 0 0.75rem; }
+    details { border-bottom:1px solid var(--border); padding:0.85rem 0; }
+    details:last-of-type { border-bottom:none; padding-bottom:0; }
+    summary { font-weight:600; font-size:0.95rem; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; font-size:1.2rem; color:var(--primary); font-weight:700; margin-left:0.75rem; }
+    details[open] summary::after { content:"\2212"; }
+    details p { margin:0.65rem 0 0; color:var(--muted); font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>mymultitool.co.uk</h1>
+    <p>Free, instant calculators and everyday utilities built for Scotland and the UK.</p>
+  </header>
+
+  <div class="container">
+    <a href="index.html" class="back-link">&larr; All Calculators</a>
+
+    <div class="card">
+      <h2>Concrete, Gravel &amp; Topsoil Calculator</h2>
+      <p class="subtitle">Calculate cubic metres (m&sup3;), tonnes, 25kg handy bags, and 850kg UK bulk dumpy bags for slabs, driveways, paths, and raised beds.</p>
+
+      <div class="grid">
+        <div class="field">
+          <label for="mat-type">Material Type</label>
+          <select id="mat-type" onchange="calcVolume()">
+            <option value="gravel" selected>Gravel / Decorative Chippings (~1.65 t/m&sup3;)</option>
+            <option value="mot">MOT Type 1 Sub-Base (~1.90 t/m&sup3;)</option>
+            <option value="concrete">Ready-Mix / Bagged Concrete (~2.35 t/m&sup3;)</option>
+            <option value="sand">Sharp Sand / Building Sand (~1.60 t/m&sup3;)</option>
+            <option value="topsoil">Garden Topsoil (~1.25 t/m&sup3;)</option>
+            <option value="bark">Bark Mulch / Woodchip (~0.45 t/m&sup3;)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mat-wastage">Compaction / Wastage Allowance</label>
+          <select id="mat-wastage" onchange="calcVolume()">
+            <option value="1.00">0% (Exact geometric volume)</option>
+            <option value="1.10" selected>+10% (Recommended for uneven ground)</option>
+            <option value="1.15">+15% (Heavy compaction / deep sub-base)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="mat-length">Length (m)</label>
+          <input type="number" id="mat-length" value="5.0" min="0.1" step="0.1" oninput="calcVolume()">
+        </div>
+        <div class="field">
+          <label for="mat-width">Width (m)</label>
+          <input type="number" id="mat-width" value="3.0" min="0.1" step="0.1" oninput="calcVolume()">
+        </div>
+        <div class="field">
+          <label for="mat-depth">Depth (mm)</label>
+          <input type="number" id="mat-depth" value="50" min="5" step="5" oninput="calcVolume()">
+          <div class="hint">50mm = 5cm &bull; 100mm = 10cm</div>
+        </div>
+      </div>
+      <div class="summary-box">
+        <div class="verdict" id="res-headline">0.83 m&sup3; (1.36 tonnes) needed</div>
+        <p class="verdict-sub" id="res-sub">Equivalent to 2 &times; 850kg bulk dumpy bags or 55 &times; 25kg handy bags (including 10% allowance).</p>
+
+        <div class="stats-row">
+          <div>
+            <div class="stat-label">Volume Required</div>
+            <div class="stat-val" id="res-volume">0.83 m&sup3;</div>
+          </div>
+          <div>
+            <div class="stat-label">Estimated Weight</div>
+            <div class="stat-val" id="res-tonnes">1.36 tonnes</div>
+          </div>
+          <div>
+            <div class="stat-label">Bulk Dumpy Bags (850kg)</div>
+            <div class="stat-val" id="res-bulk-bags">2 bags</div>
+          </div>
+          <div>
+            <div class="stat-label" id="res-small-label">25kg Handy Bags</div>
+            <div class="stat-val" id="res-small-bags">55 bags</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="note" id="res-tip">Tip: Ordering 2+ bulk dumpy bags or loose tipped tonnes from a local builders' merchant is usually much cheaper than 25kg bags.</p>
+    </div>
+
+    <div class="card guide-card">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>How much does a UK bulk dumpy bag of gravel, sand, or topsoil weigh?</summary>
+        <p>Most UK builders' merchants supply standard bulk bags containing roughly 800kg to 850kg of aggregate or sand, which equals approximately 0.5 to 0.55 cubic metres. Lightweight materials like topsoil or bark weigh less per cubic metre, so bulk bags are usually filled by volume (around 0.6m&sup3; to 0.73m&sup3;).</p>
+      </details>
+      <details>
+        <summary>How deep should gravel or MOT Type 1 sub-base be?</summary>
+        <p>For decorative garden borders, 40mm to 50mm of gravel is plenty. For garden paths, lay 50mm of gravel over 75mm to 100mm of compacted MOT Type 1. For driveways, use 50mm of gravel over at least 150mm of compacted MOT Type 1.</p>
+      </details>
+      <details>
+        <summary>How many 20kg or 25kg bags of concrete mix do I need per cubic metre?</summary>
+        <p>One cubic metre of cured concrete weighs roughly 2.35 tonnes, which equals about 94 &times; 25kg bags or 118 &times; 20kg bags. For slabs or footings over 0.5m&sup3;, ordering volumetric ready-mix concrete is normally cheaper and faster.</p>
+      </details>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 mymultitool.co.uk &bull; Free UK home improvement and landscaping calculators.
+  </footer>
+
+  <script>
+    // Densities in metric tonnes per cubic metre (t/m³)
+    const MATERIALS = {
+      gravel:   { name: 'gravel', density: 1.65, bagKg: 25, tip: 'Tip: Laying a heavy-duty weed membrane underneath stops gravel sinking into soil.' },
+      mot:      { name: 'MOT Type 1', density: 1.90, bagKg: 25, tip: 'Tip: Compact MOT Type 1 in 75mm layers using a vibrating wacker plate for a solid sub-base.' },
+      concrete: { name: 'concrete', density: 2.35, bagKg: 20, tip: 'Tip: Above 0.5m³, volumetric ready-mix concrete delivery is usually cheaper than mixing 20kg bags.' },
+      sand:     { name: 'sand', density: 1.60, bagKg: 25, tip: 'Tip: Use sharp grit sand for paving/screeding and soft building sand for bricklaying mortar.' },
+      topsoil:  { name: 'topsoil', density: 1.25, bagKg: 25, tip: 'Tip: Freshly spread topsoil settles by 10%–15% after watering, so keeping the +10% allowance is ideal.' },
+      bark:     { name: 'bark mulch', density: 0.45, bagKg: 25, tip: 'Tip: Bark mulch is lightweight and sold by volume (litres/m³)—1 bulk bag typically holds ~0.6m³ (600L).' }
+    };
+
+    function calcVolume() {
+      const matKey = document.getElementById('mat-type').value;
+      const mat = MATERIALS[matKey];
+      const wastageMult = parseFloat(document.getElementById('mat-wastage').value) || 1.1;
+      const wastagePct = Math.round((wastageMult - 1) * 100);
+
+      const L = parseFloat(document.getElementById('mat-length').value) || 0;
+      const W = parseFloat(document.getElementById('mat-width').value) || 0;
+      const depthMm = parseFloat(document.getElementById('mat-depth').value) || 0;
+
+      const baseM3 = L * W * (depthMm / 1000);
+      const totalM3 = baseM3 * wastageMult;
+      const totalTonnes = totalM3 * mat.density;
+      const totalKg = totalTonnes * 1000;
+
+      // For bark mulch, bulk bags are volume-based (~0.6m³); for aggregates/concrete, weight-based (850kg)
+      const bulkBags = matKey === 'bark'
+        ? (totalM3 > 0 ? Math.ceil(totalM3 / 0.6) : 0)
+        : (totalKg > 0 ? Math.ceil(totalKg / 850) : 0);
+
+      const smallBagKg = mat.bagKg;
+      const smallBags = totalKg > 0 ? Math.ceil(totalKg / smallBagKg) : 0;
+
+      document.getElementById('res-headline').textContent = `${totalM3.toFixed(2)} m³ (${totalTonnes.toFixed(2)} tonnes) needed`;
+      document.getElementById('res-sub').textContent = `Equivalent to ${bulkBags} × ${matKey === 'bark' ? '600L' : '850kg'} bulk bag${bulkBags !== 1 ? 's' : ''} or ${smallBags} × ${smallBagKg}kg bag${smallBags !== 1 ? 's' : ''} (including ${wastagePct}% allowance).`;
+      document.getElementById('res-volume').textContent = `${totalM3.toFixed(2)} m³`;
+      document.getElementById('res-tonnes').textContent = `${totalTonnes.toFixed(2)} tonnes`;
+      document.getElementById('res-bulk-bags').textContent = `${bulkBags} bag${bulkBags !== 1 ? 's' : ''}`;
+      document.getElementById('res-small-label').textContent = `${smallBagKg}kg Handy Bags`;
+      document.getElementById('res-small-bags').textContent = `${smallBags} bag${smallBags !== 1 ? 's' : ''}`;
+      document.getElementById('res-tip').textContent = mat.tip;
+    }
+
+    calcVolume();
+  </script>
+</body>
+</html>
