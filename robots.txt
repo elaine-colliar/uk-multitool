@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://uk-mymultitool.pages.dev/sitemap.xml
+Sitemap: https://mymultitool.co.uk/sitemap.xml
