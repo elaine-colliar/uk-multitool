@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK Child Benefit Calculator (2026/27) — mymultitool.co.uk</title>
+  <meta name="description" content="Calculate your 2026/27 UK Child Benefit entitlement and see how much High Income Child Benefit Charge (HICBC) applies if you or your partner earn over £60,000." />
+  <link rel="canonical" href="https://mymultitool.co.uk" />
+  <meta property="og:title" content="UK Child Benefit &amp; High Income Tax Charge Calculator (2026/27)" />
+  <meta property="og:description" content="Work out your 2026/27 weekly and annual Child Benefit payments, HICBC clawback between £60,000 and £80,000, and how pension contributions reduce the charge." />
+  <meta property="og:type" content="website" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are the UK Child Benefit rates for 2026/27?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For the 2026/27 tax year, UK Child Benefit is £27.05 per week (£1,406.60 a year) for your eldest or only child, and £17.90 per week (£930.80 a year) for each additional child."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the High Income Child Benefit Charge work in 2026/27?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If you or your partner has an individual Adjusted Net Income over £60,000, you pay back 1% of your Child Benefit for every £200 earned above £60,000. Once either partner's income reaches £80,000, 100% of the benefit is clawed back."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I still claim Child Benefit if I earn over £80,000?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Even if you opt out of receiving the cash payments to avoid paying the tax charge, submitting a claim protects the non-working or lower-earning parent's National Insurance credits toward their State Pension and ensures your child automatically receives their National Insurance number at age 16."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --primary:#1d4ed8; --accent:#eff6ff; --green:#15803d; --green-bg:#f0fdf4; }
+    * { box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; margin:0; }
+    header { background:#0f172a; color:#fff; text-align:center; padding:2.25rem 1rem; }
+    header h1 { margin:0 0 0.5rem; font-size:1.75rem; }
+    header p { margin:0 auto; max-width:600px; color:#cbd5e1; font-size:0.95rem; }
+    .container { max-width:800px; margin:1.5rem auto; padding:0 1rem; }
+    .back-link { display:inline-block; margin-bottom:1rem; color:var(--primary); text-decoration:none; font-weight:600; font-size:0.95rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.25rem; }
+    .card h2 { font-size:1.4rem; margin:0 0 0.35rem; }
+    .subtitle { color:var(--muted); margin:0 0 1.25rem; font-size:0.95rem; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    @media (max-width:650px) { .grid { grid-template-columns:1fr; } }
+    .field { margin-bottom:0.75rem; }
+    label { display:block; font-weight:600; font-size:0.88rem; margin-bottom:0.3rem; }
+    input[type="number"], select { width:100%; padding:0.6rem 0.75rem; font-size:0.95rem; border:1px solid #cbd5e1; border-radius:8px; background:#fff; }
+    .hint { font-size:0.8rem; color:var(--muted); margin-top:0.25rem; }
+    .summary-box { background:var(--accent); border:1px solid #bfdbfe; border-radius:10px; padding:1.25rem; margin:1.25rem 0 0.5rem; }
+    .verdict { font-size:1.25rem; font-weight:800; color:var(--primary); margin-bottom:0.35rem; }
+    .verdict-sub { font-size:0.92rem; color:var(--text); margin:0; }
+    .stats-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem; padding-top:1rem; border-top:1px solid #bfdbfe; }
+    .stat-label { font-size:0.82rem; color:var(--muted); font-weight:600; text-transform:uppercase; }
+    .stat-val { font-size:1.3rem; font-weight:700; color:var(--text); }
+    .note { font-size:0.84rem; color:var(--muted); margin-top:0.75rem; }
+    footer { text-align:center; font-size:0.8rem; color:var(--muted); padding:1.5rem 1rem 2.5rem; }
+    .guide-card h2 { font-size:1.25rem; margin:0 0 0.75rem; }
+    details { border-bottom:1px solid var(--border); padding:0.85rem 0; }
+    details:last-of-type { border-bottom:none; padding-bottom:0; }
+    summary { font-weight:600; font-size:0.95rem; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; font-size:1.2rem; color:var(--primary); font-weight:700; margin-left:0.75rem; }
+    details[open] summary::after { content:"\2212"; }
+    details p { margin:0.65rem 0 0; color:var(--muted); font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>mymultitool.co.uk</h1>
+    <p>Free, instant calculators and everyday utilities built for Scotland and the UK.</p>
+  </header>
+
+  <div class="container">
+    <a href="index.html" class="back-link">&larr; All Calculators</a>
+
+    <div class="card">
+      <h2>UK Child Benefit Calculator (2026/27)</h2>
+      <p class="subtitle">Work out your weekly, 4-weekly, and annual Child Benefit entitlement and see how the High Income Child Benefit Charge affects you.</p>
+
+      <div class="grid">
+        <div class="field">
+          <label for="cb-children">Number of Eligible Children</label>
+          <select id="cb-children" onchange="calcChildBenefit()">
+            <option value="1">1 child</option>
+            <option value="2" selected>2 children</option>
+            <option value="3">3 children</option>
+            <option value="4">4 children</option>
+            <option value="5">5 children</option>
+            <option value="6">6 children</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="cb-income">Highest Earner's Annual Income (£)</label>
+          <input type="number" id="cb-income" value="55000" min="0" step="500" oninput="calcChildBenefit()">
+          <div class="hint">Individual income (not combined household income).</div>
+        </div>
+
+        <div class="field">
+          <label for="cb-pension">Annual Pension Contributions (£)</label>
+          <input type="number" id="cb-pension" value="0" min="0" step="250" oninput="calcChildBenefit()">
+          <div class="hint">Gross pension or Gift Aid donations reduce Adjusted Net Income.</div>
+        </div>
+
+        <div class="field">
+          <label for="cb-year">Tax Year</label>
+          <select id="cb-year" onchange="calcChildBenefit()">
+            <option value="2026" selected>2026/27 (£27.05 / £17.90)</option>
+            <option value="2027">2027/28 Provisional (£28.00 / £18.55)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div class="verdict" id="res-net-annual">£2,337.40 net Child Benefit per year</div>
+        <p class="verdict-sub" id="res-verdict-sub">Adjusted Net Income is £55,000 — no High Income Child Benefit Charge applies.</p>
+
+        <div class="stats-row">
+          <div>
+            <div class="stat-label">Weekly / 4-Weekly Payment</div>
+            <div class="stat-val" id="res-periodic">£44.95 / £179.80</div>
+          </div>
+          <div>
+            <div class="stat-label">Gross Annual Entitlement</div>
+            <div class="stat-val" id="res-gross">£2,337.40</div>
+          </div>
+          <div>
+            <div class="stat-label">High Income Tax Charge</div>
+            <div class="stat-val" id="res-charge">£0.00 (0%)</div>
+          </div>
+          <div>
+            <div class="stat-label">Effective Monthly Benefit</div>
+            <div class="stat-val" id="res-monthly">£194.78</div>
+          </div>
+        </div>
+      </div>
+      <p class="note" id="res-tip">Tip: Child Benefit is normally paid every 4 weeks on a Monday or Tuesday.</p>
+    </div>
+    <!-- FAQ Accordion Card -->
+    <div class="card guide-card">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>What are the UK Child Benefit rates for 2026/27?</summary>
+        <p>For the 2026/27 tax year, UK Child Benefit is £27.05 per week (£1,406.60 a year) for your eldest or only child, and £17.90 per week (£930.80 a year) for each additional child.</p>
+      </details>
+      <details>
+        <summary>How does the High Income Child Benefit Charge work in 2026/27?</summary>
+        <p>If you or your partner has an individual Adjusted Net Income over £60,000, you pay back 1% of your Child Benefit for every £200 earned above £60,000. Once either partner's income reaches £80,000, 100% of the benefit is clawed back.</p>
+      </details>
+      <details>
+        <summary>Can pension contributions reduce my Child Benefit tax charge?</summary>
+        <p>Yes. HMRC bases the £60,000 threshold on your Adjusted Net Income, which deducts gross pension contributions and Gift Aid donations. Contributing to a pension can bring your Adjusted Net Income back under £60,000 so you keep your full Child Benefit.</p>
+      </details>
+      <details>
+        <summary>Should I still claim Child Benefit if I earn over £80,000?</summary>
+        <p>Yes. Even if you tick the box to opt out of receiving cash payments (so you don't have to pay the tax charge via Self Assessment or PAYE), registering protects the stay-at-home or lower-earning parent's National Insurance credits toward their State Pension and automatically issues your child's NI number at age 16.</p>
+      </details>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 mymultitool.co.uk &bull; Figures use 2026/27 HMRC rates and are for guidance only.
+  </footer>
+
+  <script>
+    const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const gbpWhole = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
+
+    const RATES = {
+      '2026': { first: 27.05, extra: 17.90 },
+      '2027': { first: 28.00, extra: 18.55 }
+    };
+
+    function calcChildBenefit() {
+      const children = parseInt(document.getElementById('cb-children').value, 10) || 1;
+      const income = parseFloat(document.getElementById('cb-income').value) || 0;
+      const pension = parseFloat(document.getElementById('cb-pension').value) || 0;
+      const year = document.getElementById('cb-year').value;
+
+      const rate = RATES[year];
+      const weekly = rate.first + Math.max(0, children - 1) * rate.extra;
+      const fourWeekly = weekly * 4;
+      const grossAnnual = weekly * 52;
+
+      const adjustedIncome = Math.max(0, income - pension);
+      let clawbackPct = 0;
+
+      if (adjustedIncome > 60000) {
+        if (adjustedIncome >= 80000) {
+          clawbackPct = 100;
+        } else {
+          // HMRC rounds down to nearest whole percentage (1% per full £200 over £60,000)
+          clawbackPct = Math.floor((adjustedIncome - 60000) / 200);
+        }
+      }
+
+      const taxCharge = Math.floor(grossAnnual * (clawbackPct / 100));
+      const netAnnual = grossAnnual - taxCharge;
+      const netMonthly = netAnnual / 12;
+
+      document.getElementById('res-net-annual').textContent = `${gbp.format(netAnnual)} net Child Benefit per year`;
+      document.getElementById('res-periodic').textContent = `${gbp.format(weekly)} / ${gbp.format(fourWeekly)}`;
+      document.getElementById('res-gross').textContent = gbp.format(grossAnnual);
+      document.getElementById('res-charge').textContent = `${gbp.format(taxCharge)} (${clawbackPct}%)`;
+      document.getElementById('res-monthly').textContent = gbp.format(netMonthly);
+
+      const verdictSub = document.getElementById('res-verdict-sub');
+      const tipEl = document.getElementById('res-tip');
+
+      if (clawbackPct === 0) {
+        verdictSub.textContent = `Adjusted Net Income is ${gbpWhole.format(adjustedIncome)} — you keep 100% of your Child Benefit with no tax charge.`;
+        tipEl.textContent = 'Tip: Child Benefit is normally paid every 4 weeks on a Monday or Tuesday.';
+      } else if (clawbackPct < 100) {
+        verdictSub.textContent = `Adjusted Net Income of ${gbpWhole.format(adjustedIncome)} exceeds £60,000, so ${clawbackPct}% (${gbp.format(taxCharge)}) is repaid via Self Assessment or PAYE.`;
+        tipEl.textContent = `Tip: Contributing ${gbpWhole.format(adjustedIncome - 60000)} more to your pension would eliminate this tax charge completely.`;
+      } else {
+        verdictSub.textContent = `Adjusted Net Income of ${gbpWhole.format(adjustedIncome)} is £80,000 or more, so 100% of the payment is clawed back.`;
+        tipEl.textContent = 'Tip: Still register for Child Benefit and tick the box to opt out of payments so you keep your State Pension NI credits.';
+      }
+    }
+
+    calcChildBenefit();
+  </script>
+</body>
+</html>
